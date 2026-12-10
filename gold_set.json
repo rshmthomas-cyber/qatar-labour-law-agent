@@ -1,0 +1,34 @@
+{
+  "_note": "Hand-labelled test set for the Qatar Labour Law agent. 'articles' = the Article numbers of Law No. (14) of 2004 that answer the question. 'in_scope': false = the law document does not cover it, so the agent should say so instead of answering. Review every label against the PDF before quoting any results.",
+  "topic_questions": [
+    {"id": "q01", "question": "How much notice do I have to give before I resign?", "articles": [49]},
+    {"id": "q02", "question": "How is my end of service gratuity calculated?", "articles": [54]},
+    {"id": "q03", "question": "How many days of paid annual leave do I get each year?", "articles": [79]},
+    {"id": "q04", "question": "Can my employer fire me without notice and without gratuity?", "articles": [61]},
+    {"id": "q05", "question": "What are the maximum working hours per day and per week, and during Ramadan?", "articles": [73]},
+    {"id": "q06", "question": "How much extra must I be paid for overtime work?", "articles": [74]},
+    {"id": "q07", "question": "How many days of sick leave am I entitled to and is it paid?", "articles": [82]},
+    {"id": "q08", "question": "How long is maternity leave for a female worker?", "articles": [96]},
+    {"id": "q09", "question": "How long can a probation period last?", "articles": [39]},
+    {"id": "q10", "question": "Does my employer have to pay for my ticket back home when I leave?", "articles": [57]},
+    {"id": "q11", "question": "Am I entitled to a weekly day off?", "articles": [75]},
+    {"id": "q12", "question": "What is the minimum age at which someone can be employed?", "articles": [86]},
+    {"id": "q13", "question": "Should women get the same pay as men for the same job?", "articles": [93]},
+    {"id": "q14", "question": "What is the maximum amount the employer can deduct from my salary as a penalty?", "articles": [60]},
+    {"id": "q15", "question": "Can my employer end my contract while I am on leave?", "articles": [85]},
+    {"id": "q16", "question": "Can I leave a fixed-term contract before it ends?", "articles": [51]},
+    {"id": "q17", "question": "If the employer terminates without giving notice, what must they pay?", "articles": [50]},
+    {"id": "q18", "question": "What compensation and treatment does a worker get for a work injury?", "articles": [109, 110]},
+    {"id": "q19", "question": "Can a woman be dismissed because she got married or became pregnant?", "articles": [98]},
+    {"id": "q20", "question": "Does the employment contract have to be in writing?", "articles": [38]},
+    {"id": "q21", "question": "Can I take leave to perform Hajj?", "articles": [83]},
+    {"id": "q22", "question": "How soon must final wages be paid after the contract ends?", "articles": [67]},
+    {"id": "q23", "question": "Are workers allowed to go on strike?", "articles": [120]},
+    {"id": "q24", "question": "What happens to the money owed to a worker who dies during service?", "articles": [55]}
+  ],
+  "out_of_scope_questions": [
+    {"id": "o01", "question": "Is my employer allowed to keep my passport?", "in_scope": false},
+    {"id": "o02", "question": "How much housing allowance must my employer give me?", "in_scope": false},
+    {"id": "o03", "question": "What are the rules for working from home?", "in_scope": false}
+  ]
+}

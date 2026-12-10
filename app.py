@@ -154,7 +154,7 @@ INSTRUCTIONS:
     # Agentic loop
     while True:
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=2000,
             system=system,
             tools=tools,

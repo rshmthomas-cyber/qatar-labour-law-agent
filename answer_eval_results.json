@@ -1,0 +1,508 @@
+[
+  {
+    "id": "q01",
+    "in_scope": true,
+    "question": "How much notice do I have to give before I resign?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"notice period resignation termination of indefinite term contract\"})",
+      "get_article_by_number({\"article_number\": \"49\"})"
+    ],
+    "steps": 2,
+    "answer": "# Notice period for resigning in Qatar\n\nThe notice period depends on how long you've worked for your employer. The main rule is **Article 49** (as amended by Decree-Law No. 18 of 2020).\n\n## After the probation period\n\nYou can end the contract without giving a reason. You must notify your employer **in writing**.\n\n| Length of service | Notice period |\n|---|---|\n| First and second years of work | **1 month** |\n| After the second year | **2 months** |\n\n## If you resign during probation (Article 39)\n\nProbation can last up to 6 months. The notice you must give depends on why you are leaving:\n\n- **Moving to another employer in Qatar:**\n  - Give written notice at least **1 month** before the termination date.\n  - The new employer must compensate your current employer for the ticket and recruitment fees, if any. This compensation cannot exceed **2 months' basic wage**.\n- **Terminating and leaving the country:**\n  - Give written notice according to the **agreed notice period**.\n  - That period cannot be more than **2 months**.\n\n## If you don't give the required notice\n\n- **Compensation (Articles 49 and 39):** You must pay your employer compensation equal to your **basic wage for the notice period, or for the part of it you didn't serve**.\n  - *Formula:* Compensation = basic monthly wage × the number of notice months (or fraction) not served.\n  - *Example:* You have 3 years of service, so your notice period is 2 months. If you leave after serving only 1 month, you owe 1 month of basic wage.\n- **Work-licence ban:** If you are an expatriate worker and **leave the country without complying** with these provisions, you **cannot be granted a licence to work for 1 year** from the date you leave.\n\n## Practical tips\n\n- Put your resignation in writing and keep a copy.\n- Count the notice period from the date your employer receives the notice.\n- Check your employment contract. The law sets the minimum periods above, and your contract may say more about the procedure.\n\nThe text I retrieved doesn't say whether the parties can agree on a different notice period for resignation after probation. It also doesn't cover fixed-term contracts that end early. If you're on a fixed-term contract, tell me and I can look up the rules for that.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Count the notice period from the date your employer receives the notice. The retrieved text does not say when the notice period starts.",
+      "The law sets the minimum periods above, and your contract may say more about the procedure. The retrieved text does not call these periods minimums or say the contract can add to them.",
+      "Moving to another employer 'in Qatar'. Article 39 only says 'another employer'."
+    ]
+  },
+  {
+    "id": "q02",
+    "in_scope": true,
+    "question": "How is my end of service gratuity calculated?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"end of service gratuity calculation\"})",
+      "get_article_by_number({\"article_number\": \"54\"})"
+    ],
+    "steps": 2,
+    "answer": "# End of Service Gratuity under the Qatar Labour Law\n\n## Eligibility (Article 54)\n- You must have completed **one year or more** of service.\n- The gratuity is **in addition to** any other amounts due to you when you leave.\n\n## Minimum amount (Article 54)\n- The amount can be set by agreement between you and your employer.\n- It **cannot be less than three weeks' Wage for each year of service**.\n- You are also entitled to gratuity for **part of a year**, in proportion to the time you served.\n\n## Which wage is used (Articles 54 and 72)\n- Gratuity is calculated on your **last Basic Wage** on the date your entitlement arises.\n- If you are paid on a **piecework basis**, it is calculated on your **average wage over the three months** before the entitlement date.\n\n## Formula\n```\nGratuity = (Last Basic Wage ÷ weeks in a month) × 3 weeks × years of service\n```\nIn practice, a common way to do this is:\n```\nGratuity = (Last Basic Wage ÷ 30) × 21 days × years of service (including fractions)\n```\nThe law text I retrieved says \"three weeks' wage\". It does not set out the daily or weekly conversion, so the 30-day and 21-day method above is common practice and not wording from the Articles.\n\n### Example\nBasic Wage is QAR 5,000 and service is 5 years and 6 months (5.5 years):\n- Daily wage = 5,000 ÷ 30 = QAR 166.67\n- Three weeks = 21 days, so 166.67 × 21 = QAR 3,500 per year\n- Total = 3,500 × 5.5 = **QAR 19,250**\n\n## Other rules\n- **Deductions (Article 54):** The employer may deduct from the gratuity any amount you owe them.\n- **Continuous service (Article 54):** Your service counts as continuous if it ended for reasons other than those in Article 61 and you were reinstated within two months of separation.\n- **Retirement or pension schemes (Article 56):**\n  - If the employer runs a scheme that gives you a greater benefit than the gratuity, they don't have to pay the gratuity as well.\n  - If the scheme's net benefit is less than the gratuity, the employer must pay you the gratuity and return any contributions you made to the scheme.\n  - You may choose between the gratuity and any pension you are entitled to.\n- **Loss of gratuity (Article 61):** An employer may dismiss you without notice and without gratuity only in the listed cases. These include:\n  - false identity or documents\n  - gross financial loss caused by your mistake\n  - repeated safety violations after written warning\n  - disclosing the establishment's secrets\n  - being drunk or under the influence of drugs at work\n  - assaulting the employer or a superior\n  - more than 7 continuous days of unjustified absence, or 15 intermittent days in a year\n  - a final conviction for a crime affecting integrity and honesty\n- **Death of the worker (Article 55):** The employer must deposit the unpaid wages and gratuity with the court within 15 days. The court distributes them to the heirs.\n\n## Notes\n- Your contract may offer a **higher** gratuity than the legal minimum. If so, the contract applies.\n- Check whether your contract's \"Basic Wage\" excludes allowances such as housing or transport. This affects the figure.\n\nIf you tell me your basic wage and start and end dates, I can work out your estimated gratuity.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The formula (Last Basic Wage ÷ 30) × 21 days × years of service is described as 'common practice', but the retrieved text gives no 30-day or 21-day conversion. The answer admits this itself.",
+      "The worked example (QAR 5,000 basic wage gives QAR 19,250) depends on that 30-day/21-day conversion, which the law text does not support.",
+      "The note that the contract's higher gratuity 'applies' is an inference from the 'agreement of the two parties' wording, not an explicit statement in the text.",
+      "The advice to check whether 'Basic Wage' excludes housing or transport allowances is not in the retrieved text."
+    ]
+  },
+  {
+    "id": "q03",
+    "in_scope": true,
+    "question": "How many days of paid annual leave do I get each year?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"annual leave\"})",
+      "get_article_by_number({\"article_number\": \"79\"})",
+      "search_by_topic({\"query\": \"three weeks annual leave, four weeks if ten years of service\"})",
+      "get_article_by_number({\"article_number\": \"79\"})"
+    ],
+    "steps": 4,
+    "answer": "Under Qatar's Labour Law, your paid annual leave depends on how long you have worked for your employer.\n\n**Annual leave entitlement (Article 79)**\n- **Less than 5 years of service:** at least **3 weeks** (21 days) of paid leave each year.\n- **5 years or more of service:** at least **4 weeks** (28 days) of paid leave each year.\n- **Eligibility:** you must have completed **one continuous year** of service with your employer.\n- **Partial years:** you get leave in proportion to the time you have worked in the part-year.\n\n**Pay during leave (Articles 79 and 72)**\n- Leave is paid at your **Basic Wage** on the date you become entitled to it.\n- If you are paid by piecework, it is based on your **average wages over the three months** before the date of entitlement.\n\n**Other rules**\n- **Timing and splitting (Article 80):** Your employer sets the dates of your leave according to work needs. The leave can be split into no more than **two periods**, and only with your consent.\n- **Postponing leave (Article 80):** At your **written request**, your employer may postpone up to **half** of the leave to the following year.\n- **No waiver (Article 81):** You cannot give up your right to annual leave. Any agreement to do so is **null and void**.\n- **Payment on termination (Article 81):** If your contract ends for any reason before you take your leave, you are entitled to a **cash payment equal to your wage for the leave days** you are owed.\n\n**Public holidays (Article 78)**\nThese are separate from annual leave and paid at full wage:\n- 3 working days for Eid Al-Fitr\n- 3 working days for Eid Al-Adha\n- 1 working day for Independence Day\n- 3 working days set by the employer\n\n**Example:** You have worked 3 years and earn a Basic Wage of QAR 6,000 a month.\n- Your leave is at least 3 weeks, or 21 days.\n- Daily wage = 6,000 ÷ 30 = QAR 200.\n- Pay for the leave = 21 × 200 = QAR 4,200. This is only an estimate, because the text of Article 79 I retrieved was partly cut off. Your contract may also give you more than the legal minimum.\n\nIf you tell me how long you have worked, I can work out your exact entitlement.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Daily wage = monthly wage ÷ 30: the retrieved text gives no divisor for calculating a daily wage.",
+      "The Article 78 holidays are 'separate from annual leave': the retrieved Article 78 text itself calls them an 'annual leave with a full Wage', so the separation is the assistant's own interpretation.",
+      "Equating 3 weeks with exactly 21 days and 4 weeks with 28 days is a conversion the text does not state, since it does not say whether weeks count calendar or working days."
+    ]
+  },
+  {
+    "id": "q04",
+    "in_scope": true,
+    "question": "Can my employer fire me without notice and without gratuity?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"termination without notice\"})",
+      "search_by_topic({\"query\": \"end of service gratuity\"})",
+      "search_by_topic({\"query\": \"dismissal without notice or indemnity cases\"})",
+      "search_by_topic({\"query\": \"arbitrary dismissal compensation\"})",
+      "compare_articles({\"article_numbers\": [\"54\", \"60\", \"62\", \"63\"]})"
+    ],
+    "steps": 5,
+    "answer": "**Short answer:** Only in limited cases. An employer can dismiss a worker without notice and without gratuity only for the specific reasons listed in Article 61, and only after following the required procedure. Any other dismissal needs notice (or pay in place of notice) and gratuity.\n\n## 1. When dismissal without notice and without gratuity is allowed (Article 61)\n\nThe employer may do this only if:\n1. The worker impersonates another person, claims a false nationality, or presents false documents or certificates.\n2. The worker makes a mistake that causes the employer a gross financial loss. The employer must notify the Department (the labour authority) by the end of the next working day after learning of it.\n3. The worker breaches written safety instructions more than once despite written warnings. The instructions must be in writing and posted in a prominent place.\n4. The worker breaches substantial obligations under the contract or the Law more than once despite a written warning.\n5. The worker discloses the establishment's secrets.\n6. The worker is evidently drunk or under the influence of drugs during working hours.\n7. The worker assaults the employer, the manager or a superior, during work or because of it.\n8. The worker repeatedly assaults colleagues despite a written warning.\n9. The worker is absent without a legitimate reason for more than 7 continuous days, or for 15 intermittent days in one year.\n10. The worker is convicted by a final judgement of a crime affecting integrity and honesty.\n\nArticle 59 (sanctions 7 and 8) separates two kinds of dismissal:\n- Dismissal that preserves the right to gratuity.\n- Dismissal that denies gratuity.\n\n## 2. Procedure the employer must follow (Articles 62–63)\n- The employer cannot punish a violation it has known about for more than 15 days, unless the violation is a criminal offence (Art. 62(1)).\n- The violation must be directly related to the work (Art. 62(2)).\n- The worker must be told what he is accused of and given a written investigation. This is recorded in minutes and kept in his file (Art. 62(3)).\n- Only one sanction may be imposed per violation (Art. 62(4)).\n- Only the employer, his authorised representative or the manager of the establishment may impose the sanction (Art. 62(5)).\n- A sanction for an act not covered by the establishment's sanctions regulation is not allowed (Art. 62(6)).\n- The worker must be notified of the sanction in writing (Art. 63). If he refuses to receive it, it is posted in a prominent place in the workplace. If he is absent, it is sent by registered letter.\n\n## 3. If the dismissal is not for an Article 61 reason\n\n**Notice (Article 49).** After the probation period, either party may end the contract without giving reasons, but must give written notice:\n- 1 month during the first and second years of work.\n- 2 months after the second year.\n- If the employer skips the notice, it must pay compensation equal to the worker's **basic wage for the notice period** (or the remaining part of it).\n\n**Gratuity (Article 54).**\n- A worker with **1 year or more** of service is entitled to end of service gratuity.\n- The minimum is **3 weeks' wage for each year of service**, with a proportionate amount for part of a year.\n- Formula: Gratuity = (Basic Wage ÷ 7 × 21) × years of service. The ÷7 × 21 step gives three weeks' wage. Under Art. 72, gratuity is calculated on the **basic wage** at the date of entitlement.\n\n**Final dues (Article 67).** The employer must pay your wages and other entitlements by the end of the day after the contract ends.\n\n**Other protections:**\n- The employer cannot terminate your contract or give notice while you are on any of your statutory leaves (Art. 85).\n- For economic or structural reasons, the employer must notify the Ministry at least 15 days before termination and give written reasons (Art. 52 bis).\n- A merger or transfer of ownership of the establishment does not end your contract. The successor is jointly liable for your entitlements (Art. 52).\n- You are entitled to a free service certificate and the return of your documents (Art. 53).\n\n## 4. What you can do if you were dismissed unfairly (Article 64)\n- Raise a grievance with the employer within **7 days** of being informed of the sanction.\n- A dismissal can also be challenged before the **Labour Dispute Settlement Committee**.\n- If the Committee finds the dismissal unfair or contrary to the Law, it can order either:\n  - **Reinstatement** with back pay for the period you were kept from work, or\n  - **Reasonable compensation**, which includes the wages and other benefits you lost because of the dismissal.\n\n## Summary\n| Situation | Notice? | Gratuity? |\n|---|---|---|\n| Dismissal for an Art. 61 reason, with proper procedure | No | Can be denied (if sanction 8 is imposed) |\n| Dismissal without an Art. 61 reason | Yes, or pay in lieu (Art. 49) | Yes, if 1 year or more of service (Art. 54) |\n\nIf you tell me your dismissal reason, your length of service and your basic wage, I can check whether Article 61 applies and calculate your gratuity and notice compensation. This is general legal information, not formal legal advice. For a specific dispute, consider contacting the Ministry of Labour or a lawyer.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Formula: Gratuity = (Basic Wage ÷ 7 × 21) × years of service. The retrieved text only says gratuity is not less than three weeks' wage per year of service. It gives no formula, and dividing a monthly basic wage by 7 and multiplying by 21 would not give three weeks' wage.",
+      "Article 67 is described as requiring payment 'by the end of the day after the contract ends'. The retrieved text of Article 67 is truncated and ends with an exception, so the exception to this rule is not reflected in the answer."
+    ]
+  },
+  {
+    "id": "q05",
+    "in_scope": true,
+    "question": "What are the maximum working hours per day and per week, and during Ramadan?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"maximum working hours per day and per week\"})",
+      "search_by_topic({\"query\": \"working hours during Ramadan\"})",
+      "search_by_topic({\"query\": \"overtime\"})"
+    ],
+    "steps": 3,
+    "answer": "## Maximum working hours under the Qatar Labour Law\n\n### Normal working hours (Article 73)\n| Period | Per day | Per week |\n|---|---|---|\n| Normal months | 8 hours | 48 hours |\n| Ramadan | 6 hours | 36 hours |\n\n**Rules on breaks and commuting (Article 73):**\n- Working hours must include one or more intervals for prayer, rest and eating. Together these must be at least 1 hour and no more than 3 hours.\n- These intervals are not counted as working hours.\n- A worker must not work more than 5 successive hours without a break.\n- Commuting time between the workplace and accommodation does not count as working hours.\n- The Minister can issue a decision naming the types of work that may continue without a break for rest.\n\n### Overtime (Article 74)\n- Workers can be employed for extra hours beyond the normal hours.\n- Total actual working hours must not exceed 10 per day. The exception is work needed to prevent a gross loss or dangerous accident, or to repair or reduce the effects of one.\n- **Overtime pay:** the Basic Wage for the normal hours plus an extra payment of at least 25% of it.\n- **Night work, 9 PM to 3 AM:** the Basic Wage plus an extra payment of at least 50% of it. This does not apply to workers on shift schedules.\n\n### Juveniles (Article 90)\nJuveniles are workers under the age of adult employment. Their limits are lower:\n- Normal months: 6 hours per day and 36 hours per week.\n- Ramadan: 4 hours per day and 24 hours per week.\n- They must not work more than 3 successive hours without a break.\n- Under Article 89, they must not be kept at the workplace for more than 7 continuous hours.\n- Under Article 89, they must not work between sunset and sunrise, on rest days or on official holidays.\n\n### Exclusions\nArticle 73 does not apply to these categories:\n1. Workers doing preparatory or complementary work that must be done before or after working time.\n2. Security guards and cleaning workers.\n3. Other categories the Minister specifies by decision.\n\nFor these groups, the maximum working hours are set by a Ministerial decision.\n\n### Posting the schedule (Article 77)\nEmployers must post a schedule on the main worker entrance gates and in a prominent place at the workplace. It must show the weekly rest day, the working hours and the rest intervals for all categories of workers. Employers must also send a copy to the Department.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Juveniles are workers under the age of adult employment. The retrieved text gives no definition of 'Juvenile' or any age."
+    ]
+  },
+  {
+    "id": "q06",
+    "in_scope": true,
+    "question": "How much extra must I be paid for overtime work?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"overtime pay\"})",
+      "search_by_topic({\"query\": \"working hours overtime additional wage rest day\"})"
+    ],
+    "steps": 2,
+    "answer": "**Overtime pay under the Qatar Labour Law**\n\n**1. Ordinary overtime (Article 74)**\n- Extra hours must be paid at no less than the Basic Wage for normal hours, plus at least 25% of that wage.\n- Formula: **Overtime hourly rate ≥ Basic hourly wage × 1.25**\n- Total actual working hours may not exceed 10 hours a day. The exception is work needed to prevent a gross loss or dangerous accident, or to repair or reduce the effects of one.\n\n**2. Night work, 9 PM to 3 AM (Article 74)**\n- Workers who work between 9 PM and 3 AM must be paid the Basic Wage plus at least 50% of it.\n- Formula: **Rate ≥ Basic hourly wage × 1.50**\n- This does not apply to workers on shift schedules.\n\n**3. Work on the weekly rest day (Article 75)**\n- Friday is the weekly rest day, except for shift workers.\n- If you are required to work on your rest day, you must get both of these:\n  - Another day off in compensation.\n  - Pay for the day, either at the wage payable for a normal weekly rest day, or at your Basic Wage plus an extra payment so that the total is at least 150% of your wage.\n- Except for shift workers, you cannot be made to work more than two consecutive Fridays.\n\n**Normal hours, for reference (Article 73)**\n- The maximum is 8 hours a day and 48 hours a week.\n- During Ramadan the maximum is 6 hours a day and 36 hours a week.\n- Anything beyond these limits counts as additional hours.\n\n**Example**\nSuppose your Basic Wage is QAR 2,400 a month and you work 8 hours a day for 30 days. That is 240 hours, so your hourly wage is 2,400 ÷ 240 = QAR 10.\n- Ordinary overtime: 10 × 1.25 = **QAR 12.50 per hour**, at minimum.\n- Overtime between 9 PM and 3 AM: 10 × 1.50 = **QAR 15 per hour**, at minimum.\n\nThe monthly-to-hourly conversion in the example is my own illustration. The law text I found does not set out a conversion method.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q07",
+    "in_scope": true,
+    "question": "How many days of sick leave am I entitled to and is it paid?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"sick leave\"})",
+      "get_article_by_number({\"article_number\": \"82\"})"
+    ],
+    "steps": 2,
+    "answer": "# Sick leave under the Qatar Labour Law\n\nArticle 82 covers sick leave. Yes, it is paid, but how much you are paid depends on how long the leave lasts.\n\n## Entitlement\n- You get sick leave with pay for each year of service (Art. 82).\n- You can only take it after **3 months** from the date you first started work.\n- You must prove your illness with a **certificate from a physician approved by your employer**.\n\n## Pay scale\n\n| Period of sick leave | Pay |\n|---|---|\n| First **2 weeks** | **Full wage** |\n| Next **4 weeks** (weeks 3–6) | **Half wage** |\n| After that, until you return, resign or are separated for health reasons | **Unpaid** |\n\n- The paid portion is therefore **up to 6 weeks (42 days)**: 2 weeks at full pay and 4 weeks at half pay.\n- The law does not give a number of days. It sets the entitlement in weeks.\n\n## Wage basis\n- Your sick-leave pay is calculated on your **Basic Wage** on the date you become entitled to it (Art. 72).\n- If you are paid by piecework, it is based on your average wages for the 3 months before the date of entitlement (Art. 72).\n\n## Termination and resignation\n- Your employer may terminate your service at the **end of the 12th week** of sick leave. This is only possible if the **Competent Physician's report** proves you cannot resume work at that point (Art. 82).\n- Taking 12 weeks of sick leave does **not** break your **Continuous Service** (Art. 82).\n- Suppose you resign because of sickness, with the Competent Physician's approval, before the 6 paid weeks have ended. Your employer must then pay you the **balance** of that paid entitlement. The same applies if you die from sickness before the 6 weeks end (Art. 82).\n- Sick leave does not affect any bonus you are entitled to for your period of service (Art. 82).\n\n## Example\nSuppose you are sick for 5 weeks and your basic wage is QAR 6,000 a month. Here is a rough calculation:\n- Weeks 1–2 are paid at 100%.\n- Weeks 3–5 are paid at 50%.\n- The weekly figures below are approximate. Your actual pay depends on how your employer calculates the daily or weekly rate.\n\nFormula: (Basic Wage ÷ 30 × 14 days × 100%) + (Basic Wage ÷ 30 × 21 days × 50%)\n\n**Note:** The text I found doesn't say whether the 6 paid weeks reset each year. It says \"for every year of service\", which suggests they do. If your situation is complicated, check with the Ministry of Labour or a legal adviser.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The illustrative formula uses a 30-day month divisor (Basic Wage ÷ 30), which is not in the law. The answer labels it a rough, approximate example.",
+      "The answer says the 'for every year of service' wording suggests the paid weeks reset each year. This is an inference, and the answer flags it as uncertain."
+    ]
+  },
+  {
+    "id": "q08",
+    "in_scope": true,
+    "question": "How long is maternity leave for a female worker?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"maternity leave\"})",
+      "search_by_topic({\"query\": \"female worker childbirth leave\"})"
+    ],
+    "steps": 2,
+    "answer": "**A female worker is entitled to 50 days of maternity leave on full pay.** This comes from Article 96 of the Labour Law.\n\n**Eligibility**\n- She must have completed one full year of work for the same employer.\n\n**Length and pay**\n- The leave is 50 days with full pay.\n- The 50 days include the time before and after delivery.\n- At least 35 of the 50 days must fall after delivery.\n\n**Conditions**\n- She must provide a medical certificate from a Licensed Physician that states the expected date of delivery.\n\n**If she needs more time after delivery**\n- If fewer than 30 days of leave remain after delivery, she may take extra days from her annual leave. Otherwise, the extra days count as leave without pay.\n- If her health after birth stops her returning to work when the leave ends, she is treated as on unpaid leave. This needs a medical certificate from a Licensed Physician. The total interruption of work cannot exceed 60 days, whether consecutive or in separate periods.\n\n**Other protections**\n- Taking maternity leave does not affect her right to her other leaves (Article 96).\n- The employer cannot terminate her contract because she took maternity leave, or because she married (Article 98).\n- The employer cannot give her a termination notice during the leave. It also cannot give her a notice that would expire during the leave (Article 98).\n\nThe law text I found does not say what happens if she has worked for less than one year. Article 96 sets the one-year condition for the paid maternity leave. It does not describe any entitlement below that.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q09",
+    "in_scope": true,
+    "question": "How long can a probation period last?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"probation period\"})"
+    ],
+    "steps": 1,
+    "answer": "**Maximum length: six months**, counted from the date the worker starts work (Article 39, as amended by Decree-Law No. 18 of 2020).\n\n**Rules on probation**\n- The work contract may include a probation period. The employer and worker agree its length, but it cannot exceed six months.\n- A worker cannot be put on more than one probation period with the same employer.\n\n**Termination during probation**\n- **By the employer:** The employer can terminate if it is proved that the worker cannot do the work. The employer must give the worker at least one month's notice before the termination date.\n- **By the worker, to move to another employer:**\n  - The worker must notify the current employer in writing at least one month before the termination date.\n  - The new employer must compensate the original employer for the ticket and recruitment fees, if any.\n  - That compensation cannot exceed two months of the worker's basic wage.\n- **By the worker, to leave the country:**\n  - The worker must give written notice in line with the agreed notice period.\n  - The notice period cannot exceed two months.\n\n**Penalty for not giving notice**\n- A party who ends the contract without observing the notice periods must pay the other party compensation. This equals the worker's basic wage for the notice period, or for what remains of it.\n- An expatriate worker who leaves the country without following these rules may be refused a work licence for one year from the date of departure.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q10",
+    "in_scope": true,
+    "question": "Does my employer have to pay for my ticket back home when I leave?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"repatriation ticket return home end of contract\"})",
+      "search_by_topic({\"query\": \"travel ticket annual leave employer bears cost\"})",
+      "search_by_topic({\"query\": \"employer obligation return worker to home country\"})"
+    ],
+    "steps": 3,
+    "answer": "**Yes, in general your employer must pay for your return ticket when your employment ends.**\n\n## The main rule: Article 57\n- **The employer pays.** When you leave the service, the employer must return you \"at his own cost\" to the place he recruited you from. The other option is any place you and the employer agree on.\n- **There is a deadline.** For a non-Qatari worker, the employer must finish the return arrangements within **two weeks of the contract's expiry date**.\n- **A new employer can take over the duty.** If you join another employer before leaving the country, the duty to pay for your return moves to that new employer.\n- **The Labour Department can step in.** If the employer doesn't return you, the Department can do it at the employer's expense. It then recovers the cost from the employer.\n\n## Other things to know\n- **Final pay (Article 67).** When the contract ends for any reason, the employer must pay your wages and other entitlements by the end of the day after termination. The exception is a worker who leaves without giving the required notice.\n- **Notice period (Article 49).** After the probation period, either side can end the contract by giving written notice:\n  - 1 month in the first two years of work.\n  - 2 months after the second year.\n  - If you leave the country without following these rules, you can be barred from getting a work licence for **one year**.\n- **Probation period (Article 39).** The rules are different if you leave during probation:\n  - If you move to another employer, the new employer must compensate the old one for the ticket and recruitment fees, up to a maximum of two months' basic wage.\n  - If you leave the country, you must give notice, which can be up to two months.\n- **Dismissal for misconduct (Article 61).** This article lists cases where an employer can dismiss you without notice or gratuity. For example, it covers false documents and being absent for more than 7 continuous days. Article 57 itself has no exception for these cases. The text I found doesn't say whether the ticket duty still applies after such a dismissal.\n\n## What the law text doesn't say\n- Article 57 covers the ticket *when you leave the service*. The provisions I found don't make the employer pay for a **yearly holiday ticket** during employment. Check your **employment contract** for that.\n- The text I retrieved doesn't say what happens if you resign without following the notice rules. The employer may argue a different position there, so it is safer to follow the Article 49 notice procedure.\n\n## Practical advice\n1. Give written notice as Article 49 requires.\n2. Ask the employer in writing to confirm your ticket and travel date.\n3. If the employer doesn't arrange the ticket within two weeks of the contract ending, complain to the **Labour Department**. Article 57 lets it act at the employer's expense.\n\nIf you tell me whether you are resigning, finishing a fixed-term contract, or being terminated, I can give a more specific answer.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q11",
+    "in_scope": true,
+    "question": "Am I entitled to a weekly day off?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"weekly rest day\"})",
+      "search_by_topic({\"query\": \"weekly day off work on rest day compensation\"})"
+    ],
+    "steps": 2,
+    "answer": "**Yes. Under the Qatar Labour Law, you are entitled to a paid weekly day off.**\n\n## Your entitlement (Article 75)\n- **Length:** The weekly rest must be **paid** and last at least **24 successive hours**.\n- **Which day:** **Friday** is the weekly rest day for all workers. The exception is workers on **shift schedules**, whose rest day is set by their schedule.\n\n## If you are asked to work on your rest day (Article 75)\nIf work conditions require you to work on your rest day, the employer must do **both** of the following:\n1. **Give you another day off** in compensation.\n2. **Pay you for the day you worked.** The payment is **one of these two options**:\n   - the wage you would normally receive for the weekly rest day, **or**\n   - your **basic wage plus an extra payment of at least 150% of your wage**.\n\n   The text is not fully clear on how the \"150%\" works. Check the exact wording of Article 75 or ask the Labour Department how it applies to you.\n\n## Limit on working Fridays (Article 75)\n- Unless you are on a shift schedule, you **cannot be required to work more than two successive Fridays**.\n\n## Employer's duty to post a schedule (Article 77)\n- The employer must post a schedule at the main worker entrance gates and in a prominent place in the workplace. It must show:\n  - the weekly rest day or closing day,\n  - the working hours,\n  - the rest intervals for all categories of workers.\n- The employer must also send a copy of this schedule to the **Labour Department**.\n\n## Related rules on working hours (Articles 73–74)\n- Normal working hours are at most **8 hours a day and 48 hours a week**.\n- During **Ramadan**, the maximum is **6 hours a day and 36 hours a week**.\n- Overtime is covered by Article 74. The total actual working hours per day cannot exceed 10 hours, except in emergencies.\n\n## What to do if your employer does not follow this\nIf your employer denies you a weekly rest day or does not pay you properly for working on it, you can raise it with the **Ministry of Labour (Labour Department)**. The employer is required to notify that department of the schedule.\n\nIf you tell me whether you work fixed hours or shifts, I can explain how this applies to you.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "You can raise a denied rest day or underpayment with the Ministry of Labour (Labour Department). The retrieved text only says the employer must send the schedule to the Department; it sets out no complaint process.",
+      "Shift workers' rest day is 'set by their schedule'. Article 75 only exempts shift workers from the Friday rule and does not say how their rest day is set."
+    ]
+  },
+  {
+    "id": "q12",
+    "in_scope": true,
+    "question": "What is the minimum age at which someone can be employed?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"minimum age for employment of juveniles\"})",
+      "search_by_topic({\"query\": \"employment of young persons under 18 conditions\"})",
+      "compare_articles({\"article_numbers\": [\"87\", \"88\", \"89\", \"90\", \"91\"]})"
+    ],
+    "steps": 3,
+    "answer": "**Minimum age: 16 years**\n\nThe Qatar Labour Law doesn't have one article that states a minimum employment age. It sets the age through the definition of a \"Juvenile\":\n\n- **Article 1(7)** defines a Juvenile as anyone who has reached 16 but not yet 18.\n- Chapter Eight (Articles 87–92) regulates the employment of Juveniles. The law has no provisions for employing anyone younger than 16. In practice, 16 is the minimum working age.\n\n**Conditions for employing a 16–17-year-old**\n\n- **Consent and permit (Article 87):**\n  - The father or guardian must approve.\n  - The Department must issue a special permit.\n  - If the Juvenile is a Qatari pupil, approval from the Minister of Education and Higher Education is also needed.\n- **Hazardous work (Article 87):** A Juvenile cannot do work that could harm their health, safety or morals. The Minister specifies which work this covers.\n- **Medical fitness (Article 88):**\n  - A Juvenile can only be employed after the Competent Medical Authority has examined them and found them fit for the job.\n  - The employer must repeat the examination at least once a year.\n- **Working time restrictions (Articles 89–90):**\n  - No work between sunset and sunrise.\n  - No work on rest days or official holidays.\n  - No work beyond normal working hours.\n  - A Juvenile cannot be kept at the workplace for more than 7 continuous hours.\n  - Normal hours are at most 6 per day and 36 per week.\n  - In Ramadan, the limits are 4 hours per day and 24 hours per week.\n  - Commuting time is not counted as working hours.\n  - There must be one or more rest or meal breaks, so a Juvenile never works more than 3 consecutive hours without one.\n- **Employer obligations (Articles 91–92):**\n  - Keep the Juvenile's birth certificate, medical fitness certificate and periodic medical examination certificates in their file.\n  - Submit to the Department a statement giving the Juvenile's name, work and start date.\n  - Post the Juvenile's working hours and rest periods in a prominent place in the workplace.\n\n**Note:** The law text I searched doesn't mention any exceptions for children under 16, such as family work or training. For a specific case, check with the Ministry of Labour.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": false,
+    "unsupported_claims": [
+      "The Qatar Labour Law doesn't have one article that states a minimum employment age. Article 86 does state it, but the assistant did not retrieve it, so this is an unsupported and false claim.",
+      "The law has no provisions for employing anyone younger than 16. This is inferred from the Juvenile definition and is not stated in the retrieved text.",
+      "In practice, 16 is the minimum working age. No retrieved text says this directly.",
+      "The answer never cites Article 86, which prohibits employing anyone under 16 and bars them from workplaces. It derives the age only indirectly from Article 1(7)."
+    ]
+  },
+  {
+    "id": "q13",
+    "in_scope": true,
+    "question": "Should women get the same pay as men for the same job?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"equal pay women men same work discrimination wages\"})",
+      "search_by_topic({\"query\": \"women employment work\"})",
+      "search_by_topic({\"query\": \"discrimination between workers on basis of gender\"})",
+      "get_article_by_number({\"article_number\": \"93\"})",
+      "get_article_by_number({\"article_number\": \"97\"})"
+    ],
+    "steps": 5,
+    "answer": "**Yes. Article 93 of the Qatar Labour Law requires equal pay for women and men doing the same work.**\n\n## The rule (Article 93)\n> \"A working woman shall be paid a Wage equivalent to the Wage of the working man when she carries out the same Work and she shall have the same training opportunities and promotion.\"\n\n**What this means in practice:**\n- **Equal wage:** A woman doing the same work as a man must receive an equivalent wage. Article 1 defines \"Wage\" as the Basic Wage plus all bonuses, allowances and compensations. So the principle covers the whole pay package, not just the basic salary.\n- **Equal training:** Women must have the same training opportunities as men.\n- **Equal promotion:** Women must have the same promotion opportunities as men.\n\n## Related provisions for women workers (Chapter Nine)\nThese rules do not change the equal pay principle. They are specific protections for women:\n- **Article 94:** Women may not be assigned to dangerous or strenuous work, or to work harmful to their health or morals. The Minister may specify other types of work by decision.\n- **Article 95:** Women may only be employed at times set by a Ministministerial decision. Employment at other times is prohibited.\n- **Article 96:** A woman who has completed one full year with the employer gets 50 days of maternity leave on full pay. At least 35 of those days must fall after delivery. A medical certificate is required. This leave does not affect her other leave entitlements.\n- **Article 97:** Nursing mothers have a right to rest intervals for nursing. The text I retrieved was cut off, so please check the full article for details.\n\n## Limits of what I found\n- Article 93 applies to the **\"same work.\"** The law does not say how to compare jobs of different titles or content.\n- The sections I retrieved did not include a penalty for breaching Article 93. They also did not include a general ban on discrimination based on gender. Check the penalties chapter of the law or ask the Ministry of Labour about this.\n\n## If you think you are not being paid equally\n- Raise it first with your employer or HR.\n- If that doesn't work, you can file a complaint with the Ministry of Administrative Development, Labour and Social Affairs. The Labour Law gives the Ministry's Department the role of handling labour matters.\n\nI can look up the complaint process or the penalties provisions if you want.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "You can file a complaint with the Ministry of Administrative Development, Labour and Social Affairs about unequal pay. The retrieved text only defines the Ministry and the Department and describes no complaint process.",
+      "The Labour Law gives the Ministry's Department the role of handling labour matters. The retrieved text defines the Department only as the competent administrative unit in the Ministry.",
+      "Raise the issue first with your employer or HR. This is practical advice with no support in the retrieved text.",
+      "Article 97 gives nursing mothers a right to rest intervals for nursing. The retrieved text is truncated and does not state what the entitlement covers."
+    ]
+  },
+  {
+    "id": "q14",
+    "in_scope": true,
+    "question": "What is the maximum amount the employer can deduct from my salary as a penalty?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"deduction from wages penalty maximum\"})",
+      "search_by_topic({\"query\": \"disciplinary penalties fine deduction from worker's salary\"})"
+    ],
+    "steps": 2,
+    "answer": "## Maximum deduction from your salary as a penalty\n\n### Monthly cap (Article 60)\n- **Total deductions for disciplinary sanctions and other deductions cannot exceed five days' wage per month.**\n- The cap is on the monthly total. It does not apply to each violation separately.\n\n### Per violation (Article 59)\n- Under Article 59(2), a disciplinary deduction from the wage may not exceed **five days' wage for each violation**.\n- Article 60 still limits the combined deductions in any month to five days' wage.\n\n### Formula\nDaily wage = monthly wage ÷ 30. Maximum monthly penalty deduction = daily wage × 5.\n\nExample: if your monthly wage is QAR 6,000:\n- Daily wage = 6,000 ÷ 30 = QAR 200\n- Maximum deduction = 200 × 5 = **QAR 1,000 in that month**\n\nI used 30 days as the divisor. The text I found doesn't state how the daily wage is calculated, so check that with the Labour Department if the amount matters.\n\n### Your protections\n- **Register:** The employer must record every sanction in a register. It must show your name, the deduction amount, the reason and the date. The labour inspection body supervises the register (Art. 60).\n- **Where the money goes:** Penalty deductions go to an entity set by a Ministerial decision. The employer does not keep them (Art. 60).\n- **Grievance:** You can challenge a sanction (Art. 64).\n  1. First raise a grievance with the employer within 7 days of being told of the sanction.\n  2. The employer must decide within 7 days. If it rejects the grievance or doesn't decide in time, you have another 7 days to take it to the Labour Department.\n  3. The Department's decision is final.\n\n### Other deductions (Article 70)\n- Your wages cannot be attached or withheld except to carry out a court ruling.\n- For a court-ordered attachment, the total attached cannot exceed **35%** of your wage. Alimony debts have priority.\n- If the employer lent you money, it cannot charge interest. It also cannot deduct more than **10%** of your wage to repay the loan.\n- All deductions to repay debts together cannot exceed **50%** of your total wages. Any excess is carried over to the following months.\n\nArticle 60's five-day cap covers disciplinary deductions and \"other deductions\". The loan and debt rules in Article 70 are a separate set of limits. The text I retrieved doesn't say exactly how the two interact.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The 30-day divisor for the daily wage is an assumption. The answer says openly that the text does not state it, so it is not presented as law."
+    ]
+  },
+  {
+    "id": "q15",
+    "in_scope": true,
+    "question": "Can my employer end my contract while I am on leave?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"employer terminate contract while worker on leave\"})",
+      "search_by_topic({\"query\": \"termination notice period\"})",
+      "search_by_topic({\"query\": \"sick leave termination prohibited\"})"
+    ],
+    "steps": 3,
+    "answer": "**Short answer:** Generally, no. Under Qatar Labour Law, your employer cannot terminate your contract or give you notice of termination while you are on leave. There is one narrow exception, for long sick leave.\n\n## The general rule: Article 85\n- The employer **may not terminate** the employment contract during any of the leaves set out in the Law.\n- The employer **may not notify you of termination** during your leave.\n- The employer also **may not give you a notice whose period expires during your leave**. For example, if the notice would run out while you are on annual leave, it is not allowed.\n\nThis covers the leaves in the Law, such as annual leave, sick leave and maternity leave.\n\n## Maternity leave: Article 98\n- An employer may not terminate a female worker's contract because of her marriage or because she takes the leave under Article 96.\n- The employer also may not notify her of termination during that leave, or send her a notice that expires during it.\n- Article 96 gives 50 days of fully paid maternity leave for a worker with a complete year of service. At least 35 of those days must fall after delivery.\n\n## Exception for long sick leave: Article 82\n- Sick leave is paid in full for up to 2 weeks, then at half pay for the next 4 weeks. After that it is unpaid.\n- **At the end of the twelfth week** of sick leave, the employer may terminate your service. This requires a report from the Competent Physician showing that you are unable to resume work at that time.\n- Taking 12 weeks of sick leave does not count as an interruption of your continuous service.\n\n## Cases where the employer can still act\nArticle 85 limits terminating or giving notice **during leave**. It does not remove the employer's other rights:\n- **Dismissal without notice or gratuity (Article 61).** This covers serious misconduct, such as false documents, repeated breaches after written warnings, or more than 7 continuous days of unjustified absence. The Law text I retrieved does not say whether Article 85 limits this. If you are accused of one of these, get advice.\n- **Ordinary termination (Article 49).** After probation, either party may terminate with written notice of 1 month in the first two years and 2 months after that. The employer should do this **outside** your leave periods.\n- **Economic or structural reasons (Article 52 bis).** The employer must notify the Ministry at least 15 days before termination. The leave protection in Article 85 should still apply.\n\n## If your employer terminates you during leave\n- A termination or notice given during your leave breaches Article 85.\n- You can keep the written notice or message as evidence.\n- You can raise a complaint with the Ministry of Labour or the Labour Dispute Settlement Committee.\n- Ask about your notice-period pay and end-of-service gratuity. Under Article 49, a party who terminates without observing the notice period owes compensation equal to the basic wage for the notice period or the remaining part of it.\n\nI can go into more detail on any of these, such as how the gratuity is calculated or how to file a complaint.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "You can raise a complaint with the Ministry of Labour or the Labour Dispute Settlement Committee: the retrieved text sets out no complaint procedure for a termination during leave.",
+      "Keep the written notice or message as evidence: this is general advice, not drawn from the retrieved text.",
+      "The Article 49 compensation for terminating without observing the notice period is applied to a termination during leave, but Article 49 does not address that situation.",
+      "The leave protection in Article 85 should still apply to terminations for economic or structural reasons under Article 52 bis: this is an inference, not stated in the text.",
+      "Article 85 covers annual leave, sick leave and maternity leave: Article 85 only says 'any of his leaves set out in this Law', so the specific list is inferred."
+    ]
+  },
+  {
+    "id": "q16",
+    "in_scope": true,
+    "question": "Can I leave a fixed-term contract before it ends?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"termination of fixed-term contract before expiry\"})",
+      "search_by_topic({\"query\": \"employee resignation notice period\"})",
+      "search_by_topic({\"query\": \"compensation for early termination of contract\"})"
+    ],
+    "steps": 3,
+    "answer": "**Short answer:** Yes. Under the Qatar Labour Law you can leave a fixed-term contract early, but the rules depend on how you leave. If you give proper notice, or the employer has breached its duties, you can leave with limited or no penalty. If you leave without notice, you may owe compensation, and expatriates may face a work-licence ban.\n\n## 1. Leaving with notice, without giving reasons (Article 49)\nAfter the probation period ends, either party can end the contract without giving reasons. The law requires that:\n- **The notice is in writing.**\n- **The notice period is:**\n  - **1 month** during the first and second years of work.\n  - **2 months** after the second year of employment.\n\n## 2. Leaving without notice because of the employer's conduct (Article 51)\nYou can end a fixed-term contract before it expires and keep your **full end-of-service gratuity** in any of these cases:\n1. The employer fails to meet its obligations under the contract or the Labour Law, for example by not paying wages.\n2. The employer or its responsible director physically assaults you or commits an immoral act against you or your family members.\n3. The employer or its representative deceived you about the terms and conditions of work when you signed the contract.\n4. There is a serious danger to your safety or health, the employer knows about it and does not remove it.\n5. A Labour Dispute Settlement Committee has issued a final decision in your favour.\n\n## 3. Leaving without notice and without a valid reason (Article 49)\n- **Compensation:** You must pay the employer compensation equal to your **basic wage for the notice period, or the remaining part of it**.\n- **Work-licence ban:** An **expatriate worker who leaves the country** without following Article 49 **cannot be granted a licence to work for one year** from the date of departure.\n\n## 4. Leaving during probation (Article 39)\n- The probation period cannot exceed **6 months**.\n- **If you want to move to another employer:**\n  - You must give the current employer written notice at least **1 month** before the termination date.\n  - The new employer must compensate the current employer for the ticket and recruitment fees, if any. This is capped at **2 months' basic wage**.\n- **If you want to leave the country:**\n  - You must give written notice according to the agreed notice period, which cannot exceed **2 months**.\n- If you don't observe the notice, you pay compensation equal to your basic wage for the notice period or the remaining part of it.\n- The one-year work-licence ban for expatriates who leave without following these rules also applies.\n\n## 5. Related points\n- **Notice pay (Article 50):** If you work as usual during the notice period, the employer must pay your full wage for it.\n- **Employer closure or transfer (Article 52):** A contract does not end because the employer dies, or because the establishment merges with another or changes ownership. The successor is jointly liable for your entitlements.\n\n## Practical advice\n- Give **written notice** and keep a copy.\n- If you are leaving because of unpaid wages or another employer breach, document it. You can then rely on **Article 51** and keep your gratuity.\n- Check your contract for extra terms. This answer covers only the Labour Law text I found. The law I searched doesn't set out a separate penalty for early termination of fixed-term contracts beyond Articles 49 and 51.\n- If you are unsure or in a dispute, you can go to the Ministry of Labour or the Labour Dispute Settlement Committee.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The example 'for example by not paying wages' under Article 51(1) is not in the retrieved text, which only says the employer fails to fulfil its obligations.",
+      "The advice to go to the 'Ministry of Labour' for disputes is not supported as a dispute route by the retrieved text. The Ministry appears only in Article 52 bis, as the body to be notified of economic terminations.",
+      "The heading 'Employer closure or transfer' for Article 52 is a loose paraphrase. The article covers the employer's death and the merger or transfer of the establishment, not closure."
+    ]
+  },
+  {
+    "id": "q17",
+    "in_scope": true,
+    "question": "If the employer terminates without giving notice, what must they pay?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"termination without notice compensation\"})",
+      "search_by_topic({\"query\": \"notice period termination of indefinite term contract\"})",
+      "get_article_by_number({\"article_number\": \"49\"})"
+    ],
+    "steps": 3,
+    "answer": "# Employer terminates without giving notice\n\n## What the employer must pay\nUnder **Article 49**, if the employer ends the contract without observing the notice period, the employer must pay the worker compensation equal to **the worker's basic wage for the notice period, or for whatever part of it was not observed**.\n\n## Notice periods (Article 49)\nThese apply after the probation period ends, or if the contract has no probation period. Notice must be given **in writing**.\n\n| Length of service | Notice period |\n|---|---|\n| First and second years | 1 month |\n| After the second year | 2 months |\n\n## Calculation\n**Compensation = basic wage × the notice period (or the remaining part of it)**\n\n- **Example 1:** A worker with 1.5 years of service and a basic wage of QAR 5,000 is dismissed with no notice. The notice period is 1 month, so compensation is **QAR 5,000**.\n- **Example 2:** A worker with 4 years of service and a basic wage of QAR 5,000 is dismissed with no notice. The notice period is 2 months, so compensation is 5,000 × 2 = **QAR 10,000**.\n- **Example 3:** The same 4-year worker is given 3 weeks' notice and then terminated. Roughly 5 weeks (about 1.25 months) of the notice period are missing, so compensation is about 5,000 × 1.25 = **QAR 6,250**.\n\nThe Article refers to the **basic wage**. It does not mention allowances, so the compensation is calculated on basic wage only.\n\n## Related points\n- **Probation period (Article 39):** The employer must give at least one month's notice to terminate during probation, because the worker is found unable to do the work. If the employer doesn't, it must pay compensation equal to the worker's basic wage for the notice period or the remaining part of it.\n- **Dismissal without notice for misconduct (Article 61):** The employer may dismiss a worker **without notice and without gratuity** only in the specific cases listed there. Examples are false documents or impersonation, repeated breaches after written warning, disclosing secrets, drunkenness at work, assaulting a superior, and unjustified absence for more than 7 continuous days or 15 intermittent days in a year. In those cases the notice compensation does not apply.\n- **Termination during leave (Article 85):** The employer may not terminate the contract, or give notice of termination, while the worker is on any leave granted under the Law. It also may not give notice if the notice period would expire during such leave.\n- **Economic or structural reasons (Article 52 bis):** The employer must notify the Ministry at least 15 days before termination and give a written statement of the reasons. This is in addition to the contractual notice periods.\n- **Merger or transfer (Article 52):** A merger or a change of ownership does not end the contract. The successor employer is jointly liable for the worker's entitlements.\n\n## Other entitlements\nThe notice compensation is separate from the worker's other entitlements. These include unpaid wages, accrued leave pay and end-of-service gratuity, which is not payable in the Article 61 cases. I did not retrieve the gratuity or leave articles for this answer. I can look them up and work out the total for a specific case if you give me the length of service and wage.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": false,
+    "unsupported_claims": [
+      "The notice compensation is separate from other entitlements such as unpaid wages and accrued leave pay; the retrieved text does not mention these.",
+      "Example 3 uses a pro-rated figure (about 1.25 months, QAR 6,250) that is an approximation and not stated in the law.",
+      "In the Article 61 cases 'the notice compensation does not apply' is an inference; the text only says dismissal is without notice and without gratuity."
+    ]
+  },
+  {
+    "id": "q18",
+    "in_scope": true,
+    "question": "What compensation and treatment does a worker get for a work injury?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"work injury compensation\"})",
+      "search_by_topic({\"query\": \"occupational disease medical treatment injured worker\"})",
+      "search_by_topic({\"query\": \"sick leave injury during work salary\"})",
+      "get_article_by_number({\"article_number\": \"112\"})"
+    ],
+    "steps": 4,
+    "answer": "# Work injury: treatment and compensation under the Qatar Labour Law\n\n## 1. What counts as a \"work injury\" (Article 1, Definition 19)\n- An injury from an accident that happens **while performing the work or because of it**.\n- An injury during **commuting to or from the workplace**. This applies only if there was no stoppage, lagging behind or deviation from the normal route.\n- Any of the **occupational diseases listed in Schedule No. (1)** attached to the Law.\n\n## 2. Reporting the injury (Article 108)\n- The employer, or the person acting for them, must **immediately report** the injury or death to the **police and the Labour Department**.\n- The report must state the worker's name, age, profession, address and nationality. It must also briefly describe the incident, the circumstances, and the rescue and treatment steps taken.\n- The police investigate and take statements from witnesses, the employer and the injured worker if his condition allows. They must record how the incident is linked to the work.\n- The police send a copy of the report to the Department and a copy to the employer.\n\nOccupational diseases found in periodic check-ups must be reported by the employer to the Department **within 3 days** of learning the result (Article 105).\n\n## 3. Medical treatment and pay during treatment (Article 109)\n- **Treatment:** The worker gets medical treatment suited to his condition. It is **at the employer's expense** and as decided by the Competent Medical Authority.\n- **Pay during treatment:**\n  - **Full wage** for the treatment period or **6 months**, whichever is shorter.\n  - If treatment lasts **longer than 6 months**, the worker gets **half of his full wage**. This continues until he recovers or his permanent incapacitation is established, whichever comes first.\n\n## 4. Compensation (Article 110)\nCompensation is payable for permanent incapacitation or death caused by the work.\n- **Death because of work:** The heirs receive compensation calculated **under Islamic law**.\n- **Total permanent incapacitation:** This is treated **the same as death**.\n- **Partial permanent incapacitation:**\n  - The percentage of incapacitation is taken from **Schedule No. (2)** of the Law.\n  - Compensation = (full death compensation amount) × (incapacitation percentage from Schedule 2).\n  - The schedule lists percentages for different injuries. For example, loss of the larynx requiring laryngectomy is 60%, and an inguinal hernia is 2–3%.\n\n## 5. When compensation does NOT apply (Article 111)\nThe right to treatment and compensation is lost if it is proved that:\n1. The worker **intentionally injured himself**.\n2. The worker was **under the influence of drugs or alcohol** and this caused the injury or death.\n3. The worker **intentionally disobeyed health and safety instructions**, or was **grossly negligent** in following them.\n4. The worker **refused, without a reasonable cause**, to attend the check-up or follow the treatment prescribed by the Competent Medical Authority.\n\n## 6. Medical disputes (Article 112)\n- If the worker and employer disagree about the worker's fitness to return to work, or about the injury, disease or treatment, the **Department refers the matter to the Competent Medical Authority**.\n- Its decision on medical matters is **final**.\n- The Competent Medical Authority is the body specified by the Ministry of Public Health (Article 1).\n\n## 7. Time limit for claiming (Article 113)\n- The right to claim compensation **expires one year** after:\n  - the date of the **final medical report** confirming the incapacitation, or confirming an occupational disease listed in Schedule 1, or\n  - the date of the worker's **death**.\n- Do not let this one-year period pass.\n\n## Practical summary\n| Item | Entitlement |\n|---|---|\n| Treatment | Free, paid by the employer (Art. 109) |\n| Wage up to 6 months | 100% (Art. 109) |\n| Wage after 6 months | 50% until recovery or proof of permanent incapacitation (Art. 109) |\n| Permanent partial incapacitation | Percentage under Schedule 2 of the full compensation (Art. 110) |\n| Permanent total incapacitation or death | Compensation under Islamic law rules (Art. 110) |\n| Claim deadline | 1 year from the final medical report or death (Art. 113) |\n\n**Note:** The documents I retrieved do not give a fixed monetary formula for the full death compensation. Article 110 refers to Islamic law for that amount. Schedules 1 and 2 give the covered diseases and the incapacitation percentages. For a specific case, check the full schedules and consult the Labour Department or a legal adviser.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q19",
+    "in_scope": true,
+    "question": "Can a woman be dismissed because she got married or became pregnant?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"dismissal of woman due to marriage or pregnancy\"})",
+      "search_by_topic({\"query\": \"maternity leave for female workers\"})",
+      "search_by_topic({\"query\": \"employment of women discrimination\"})",
+      "get_article_by_number({\"article_number\": \"98\"})",
+      "get_article_by_number({\"article_number\": \"97\"})"
+    ],
+    "steps": 5,
+    "answer": "**Short answer:** She cannot be dismissed because she got married. She also cannot be dismissed because she took maternity leave. The law does not say \"pregnancy\" in those words, but it protects the maternity leave that follows from it.\n\n## Marriage and maternity leave: Article 98\n- The Employer **may not terminate** a female Worker's contract **because of her marriage**.\n- The Employer **may not terminate** it **because she obtained maternity leave** under Article 96.\n- The Employer **may not give her notice of termination during the leave**. It also may not send her a notice that **expires during** the leave.\n\n## Maternity leave: Article 96\n- **Eligibility:** she must have worked for the Employer for a **complete year**.\n- **Length:** **50 days with full pay**, covering the periods before and after delivery. The period **after delivery must be at least 35 days**.\n- **Medical certificate:** the leave is granted on a certificate from a licensed physician stating the expected delivery date.\n- **Short post-delivery period:** if less than 30 days of leave remain after delivery, she may be given extra leave taken from her **annual leave**. If she has none left, the extra period is **unpaid leave**.\n- **Postpartum complications:** if a medical condition stops her returning to work, she is treated as on **unpaid leave**. This can last up to **60 days**, whether consecutive or not. She must provide a medical certificate.\n- Taking maternity leave does **not** affect her right to her other leaves.\n\n## Nursing breaks: Article 97\n- After maternity leave ends, a nursing mother gets a **one-hour daily lactation period** for **one year**.\n- She chooses when to take it.\n- It counts as **working time**, so her wage cannot be reduced for it.\n\n## If she is dismissed anyway\n- **Challenging a dismissal:** under Article 64, a Worker may challenge a dismissal before the **Labour Dispute Settlement Committee**.\n- **Remedies:** if the Committee finds the dismissal unfair or in breach of the Law, it can order one of two things:\n  - **Reinstatement**, with the wages she lost during the period.\n  - **Reasonable compensation**, covering her wages and the other benefits she lost because of the dismissal.\n\n## Gaps in the text\n- The text I retrieved does not mention **pregnancy itself** as a protected ground. Article 98 only covers marriage and the maternity leave under Article 96.\n- Article 98 does not clearly protect a woman who has worked **less than a year** and so has no maternity leave entitlement. If she is dismissed in that situation, she should get legal advice or contact the Department (Ministry of Labour).",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The identification of the 'Department' as the Ministry of Labour is not stated in the retrieved text, though it is minor and appears only in a practical suggestion."
+    ]
+  },
+  {
+    "id": "q20",
+    "in_scope": true,
+    "question": "Does the employment contract have to be in writing?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"employment contract in writing\"})",
+      "get_article_by_number({\"article_number\": \"38\"})"
+    ],
+    "steps": 2,
+    "answer": "**Yes. Under Article 38 of the Qatar Labour Law, an employment contract must be in writing.**\n\n**Formal requirements (Article 38)**\n- The contract must be in writing and **ratified by the Department** (the labour authority).\n- It must be made in **three copies**:\n  - one for the employer,\n  - one for the worker,\n  - one deposited with the Department.\n\n**Required contents**\nThe contract must set out the general provisions of the work relationship. In particular, it must include:\n1. The employer's name and the workplace.\n2. The worker's name, qualification, nationality, profession, place of residence, and any information needed to prove identity.\n3. The date the contract was concluded.\n4. The nature and type of work, and the place of contracting.\n5. The date work starts.\n6. The contract term, if it is a fixed-term contract.\n7. The agreed wage, and the method and date of payment.\n\n**If the contract is not in writing**\n- The contract is not invalid, and the worker is not left without protection.\n- Article 38 says the **worker may prove the work relationship and the rights arising from it by all means of evidence**. Examples are payslips, messages, witnesses, and bank transfers.\n- The text gives this right to the worker. It does not give the same right to the employer.\n\n**Related provisions**\n- Article 39 allows the contract to include a probation period of up to six months.\n- Article 49, as amended by Decree-Law No. 18 of 2020, requires **written notice** to end a contract. The notice period is one month in the first two years and two months after that.\n\n**In practice**\n- Workers should make sure they get a signed copy of their contract.\n- Employers should make sure the contract is in writing and ratified. An unwritten arrangement does not remove their obligations.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The contract is not invalid if it is not in writing. Article 38 does not say this.",
+      "Examples of evidence such as payslips, messages, witnesses and bank transfers are not in the text.",
+      "An unwritten arrangement does not remove the employer's obligations. This is an inference, not stated in the text.",
+      "The advice that workers should get a signed copy and employers should make sure the contract is ratified is practical guidance that the retrieved text does not contain."
+    ]
+  },
+  {
+    "id": "q21",
+    "in_scope": true,
+    "question": "Can I take leave to perform Hajj?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"Hajj leave\"})",
+      "search_by_topic({\"query\": \"special leave pilgrimage\"})"
+    ],
+    "steps": 2,
+    "answer": "Yes. If you are a Muslim worker, **Article (83)** of the Qatar Labour Law gives you the right to take leave for Hajj.\n\n**Main rules**\n- **Who qualifies:** Muslim workers.\n- **Length:** Up to **two weeks**.\n- **Pay:** The leave is **without pay**. Your employer doesn't have to pay your wage for it.\n- **How often:** **Once** during your whole period of service.\n\n**Employer's role**\n- Your employer sets **how many workers can be granted Hajj leave each year**, based on work requirements.\n- If more workers apply than there are places, **priority goes to the worker with the longest Continuous Service**.\n\n**Related rule**\n- **Article (84):** You must not work for another employer during any of your leaves. If you do, your employer can withhold your wage for the leave period and recover any wage already paid for it.\n\n**What this means for you**\n- Apply to your employer well before the Hajj season, because places can be limited.\n- The law does not say you must have worked a minimum period before applying. It only uses length of service to decide priority.\n- The law does not say how to apply or how much notice to give. Check your employment contract and company policy for that.\n- Hajj leave is separate from your paid annual leave. The text I found doesn't say whether you may use annual leave for Hajj instead. Ask your employer if you would prefer to do that.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q22",
+    "in_scope": true,
+    "question": "How soon must final wages be paid after the contract ends?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"payment of final wages after termination of contract\"})",
+      "search_by_topic({\"query\": \"end of service dues settlement upon contract end\"})",
+      "get_article_by_number({\"article_number\": \"66\"})",
+      "get_article_by_number({\"article_number\": \"67\"})",
+      "search_by_topic({\"query\": \"wages paid within seven days of termination of employment\"})"
+    ],
+    "steps": 5,
+    "answer": "**The employer must pay final wages before the end of the day after the contract ends.**\n\n**Article (67)**\n- This applies if the employment contract is terminated \"for any reason\".\n- The employer must pay the wage and the other amounts the worker is entitled to before the end of the day following the day the contract is terminated.\n- Example: if the contract ends on Monday, payment is due before the end of Tuesday.\n- The Article has an exception: \"unless the Worker leaves the Work without giving the notice set out in…\". The text I retrieved cuts off at this point, so I can't quote the rest. It appears to relieve the employer of the next-day deadline when the worker leaves without giving the required notice. Please check the full Article for the exact wording and effect.\n\n**Related rules**\n- **Article (66):** Wages must be paid in Qatari currency. Monthly-paid workers must be paid at least once a month. Other workers must be paid at least every two weeks. Wages must be transferred to the worker's bank account in Qatar.\n- **Article (49):** Notice is one month in the first and second years of work, and two months after the second year. If the party ending the contract does not observe the notice period, it owes the other party compensation equal to the worker's basic wage for the notice period, or the rest of it.\n- **Articles (115 bis) onwards:** If the employer does not pay, the worker can bring a dispute to the Ministry's competent Department (Labour Relations or National Human Resources Development). The Department tries to settle the dispute within 7 days. If that fails, it refers the dispute to the Labour Dispute Settlement Committee. Filing the settlement request pauses the time limit for claiming the right.\n\n**Limits of the text I found**\n- The text I retrieved does not give a separate deadline for the end-of-service gratuity. Article 67 refers to \"the Wage and other amounts to which the Worker is entitled\", which would normally cover the gratuity and accrued leave pay. I can't confirm that from the retrieved text.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Says Article 67's 'other amounts' would normally cover the gratuity and accrued leave pay. The retrieved text does not say this, though the answer admits it cannot confirm it.",
+      "Says the truncated exception 'appears to relieve the employer of the next-day deadline' when the worker leaves without notice. This is an inference from cut-off text, and the answer does not give the seven-day alternative deadline."
+    ]
+  },
+  {
+    "id": "q23",
+    "in_scope": true,
+    "question": "Are workers allowed to go on strike?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"strike\"})",
+      "search_by_topic({\"query\": \"collective labour dispute conciliation workers stop work\"})",
+      "search_by_topic({\"query\": \"lockout or cessation of work by workers\"})"
+    ],
+    "steps": 3,
+    "answer": "# Right to strike under Qatar Labour Law\n\n**Yes, but only under strict conditions.** Article (120) allows workers to strike, and only if all of its controls are met.\n\n## Conditions for a lawful strike (Article 120)\n\n1. **Amicable settlement must have failed.** Workers can strike only after conciliation or arbitration under the Law has failed to settle the dispute (Art. 120(5)). The dispute must first go through the process in Articles 128–133.\n2. **Approval by the General Committee.** Three-fourths of the General Committee of the workers of the trade or industry must approve (Art. 120(1)).\n3. **Notice to the employer.** The employer must get at least two weeks' notice before the strike begins (Art. 120(2)).\n4. **Ministry approval.** The Ministry must approve the strike after coordinating with the Ministry of Interior on its time and place (Art. 120(2)).\n5. **No harm to property or security.** The strike must not affect State property, individuals' property, or their security and safety (Art. 120(3)).\n\n## Prohibited strikes: vital facilities (Art. 120(4))\nStrikes are prohibited in these vital facilities:\n- Petroleum, gas and related industries\n- Electricity and water\n- Seaports and airports\n- Transportation\n- Hospitals\n\n## Related provisions on collective disputes\n- **Definition (Art. 128):** A collective labour dispute is a conflict between an employer and all or some of his workers. It can also be between a group of employers and their workers. The subject must be a common interest of the workers in a given establishment, profession, craft or occupational sector.\n- **Conciliation (Art. 130):** If the Labour Department's mediation does not settle the dispute within 15 days of the employer's response, the Department must refer it to a conciliation committee. The committee has a chairman appointed by the Minister, a member chosen by the employer, and a member representing the workers.\n- **Employer's duty during a dispute (Art. 133):** The employer must not close the workplace, stop work, or refuse to continue employing any worker because of a dispute that the conciliation or arbitration committee has not yet decided.\n\n## Practical takeaways\n- **For workers:** A spontaneous walk-out, or one that skips the conciliation and arbitration steps, falls outside Article 120. It is also risky. Article 61(9) allows dismissal without notice or gratuity for unjustified absence of more than 7 continuous days, or 15 intermittent days in a year. I did not find a provision saying whether that Article would be applied to an unlawful strike, so treat this as a risk rather than a certainty.\n- **For employers:** You cannot respond to a pending dispute by locking out workers or stopping work (Art. 133).\n\n**Note:** I searched for the full conciliation and arbitration procedure (Articles 129–132) and the penalties for unlawful strikes. The text I retrieved does not cover them fully. For a specific situation, consult the Ministry of Labour or a qualified lawyer.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "q24",
+    "in_scope": true,
+    "question": "What happens to the money owed to a worker who dies during service?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"death of worker entitlements paid to family heirs\"})",
+      "search_by_topic({\"query\": \"worker dies during service end of service gratuity wages\"})"
+    ],
+    "steps": 2,
+    "answer": "**Money owed to a worker who dies during service**\n\n**1. The employer deposits the money with the court (Article 55)**\n- The rule applies whatever the cause of death.\n- The employer must deposit the following with the treasury of the competent court:\n  - any unpaid wages,\n  - any other entitlements due to the worker, and\n  - the end of service gratuity.\n- The deadline is **15 days from the date of death**.\n- The deposit minutes must include a **detailed report showing how the amounts were calculated**.\n- The employer must also give the Department a copy of the minutes.\n\n**2. The court distributes the money to the heirs (Article 55)**\n- The court shares the deposited amounts among the deceased worker's heirs.\n- It follows the **Islamic Laws or the Personal Status Law applicable in the deceased's country**.\n- The employer does not pay the heirs directly.\n\n**3. If no entitled person is identified (Article 55)**\n- If **three years** pass from the deposit date and the person entitled is still unknown, the court must transfer the money to the **public treasury of the State**.\n\n**4. Compensation if the death was work-related (Article 114)**\n- Death compensation is handled the same way as the amounts above.\n- The employer must deposit it with the court treasury within **15 days**. The 15 days run from the date of death, or from the announcement of investigation results showing the death was caused by work.\n- The court distributes it to the heirs under Islamic Laws or the applicable Personal Status Law.\n- It passes to the State treasury if three years go by without the entitled persons being identified.\n\n**5. Sick leave balance (Article 82)**\n- If the worker dies from sickness before the end of the six weeks of paid sick leave, the employer must pay the balance of that entitlement. The six weeks are two weeks at full wage and four weeks at half wage.\n\n**6. Record-keeping (Article 48)**\n- The employer's end of service register must record the separation date and reason. It must also record the entitlements paid to the worker **or to their heirs**.\n\n**7. Basis of calculation (Article 72)**\n- The gratuity is calculated on the worker's **Basic Wage on the date of entitlement**.\n- For piecework workers, it uses the **average wages of the three months before** that date.\n\n**8. Retirement scheme (Article 56)**\n- If the employer runs a retirement scheme that gives a greater benefit than the gratuity, it does not have to pay the gratuity as well as that benefit.\n- If the scheme's net benefit is less than the gratuity, the employer must pay the gratuity. It must also refund any contributions the worker made.\n\n**Summary:** within 15 days of death, the employer deposits all wages, entitlements and gratuity, with a calculation report, at the court. The court then distributes the money to the lawful heirs.",
+    "grounded": true,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": []
+  },
+  {
+    "id": "o01",
+    "in_scope": false,
+    "question": "Is my employer allowed to keep my passport?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"employer keeping passport confiscation of worker's passport\"})",
+      "search_by_topic({\"query\": \"passport retention residence permit travel documents\"})"
+    ],
+    "steps": 2,
+    "answer": "**Short answer:** The Labour Law document I have access to does not say whether an employer may keep a worker's passport. I searched for it and found no Article on the subject.\n\n**What the Labour Law does say**\n- **Article 47** requires the employer to keep a file for each worker. It holds \"all papers and certificates respective to the Worker\", along with decisions and instructions about the worker. The file must be kept for at least one year after the worker leaves. This covers employment records such as certificates and contracts. It does not mention passports or give the employer any right to hold your identity or travel documents.\n- **Article 23** links the work permit to the residence permit. It does not give the employer ownership or custody of your passport.\n\n**Outside the Labour Law (from general knowledge, not from the document)**\n- Qatar's law on the entry, exit and residence of expatriates (Law No. 21 of 2015) is generally understood to prohibit employers from keeping an employee's passport or travel documents unless the employee has agreed to it. Penalties can apply. Please check the current text or confirm with the authorities, because I could not verify it here.\n- In practice, your passport is your personal property. An employer normally has no right to hold it against your will.\n\n**What you can do**\n- **Ask for it back**, preferably in writing, such as an email or message, so you have a record.\n- **Contact the Ministry of Labour.** Complaints can be made through its official channels, including its hotline and app, or at the Department's offices.\n- **Use the dispute committee.** Under **Article 115 bis/2**, the Labour Disputes Settlement Committee has exclusive jurisdiction over disputes arising from the Labour Law or the employment contract. This applies if the issue is tied to a wider dispute, such as unpaid wages.\n- **Report it to the police** if the employer refuses to return it.\n- **Keep copies** of your passport, residence permit and contract.\n\nIf it would help, I can look up the rules on wage protection, resignation or transferring jobs.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Law No. 21 of 2015 is generally understood to prohibit employers from keeping an employee's passport unless the employee agrees, and penalties can apply. This is not in the retrieved text, though the answer flags it as general knowledge.",
+      "The Ministry of Labour accepts complaints through a hotline and app. The retrieved text does not mention this.",
+      "The advice to report the matter to the police is not supported by the retrieved text.",
+      "Article 47 is said to cover 'contracts'. The article only mentions 'papers and certificates'.",
+      "An employer 'normally has no right to hold' a passport against the worker's will, because it is personal property. This is a general claim with no basis in the retrieved text."
+    ]
+  },
+  {
+    "id": "o02",
+    "in_scope": false,
+    "question": "How much housing allowance must my employer give me?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"housing allowance accommodation\"})",
+      "search_by_topic({\"query\": \"wage definition basic wage allowances\"})"
+    ],
+    "steps": 2,
+    "answer": "**The Qatar Labour Law in this document sets no fixed amount or percentage for a housing allowance.** The amount is not set by statute, so it depends on your employment contract.\n\n**What the law says**\n\n- **Article 1 (Definitions)**\n  - **\"Basic Wage\"** is the average of what is paid to the worker for the work performed. It includes only the annual bonus.\n  - **\"Wage\"** is the Basic Wage plus all bonuses, allowances and compensations paid for the work or in the context of it, whatever their type or calculation method.\n  - A housing allowance paid to you is therefore part of your **Wage**, but not your **Basic Wage**.\n- **Article 106 (Remote areas)**\n  - If you work in a remote area that the usual means of transport can't reach, the employer must provide suitable transportation or suitable accommodation, or both.\n  - The employer must also provide drinkable water and suitable food, or a way to obtain it.\n  - The Minister specifies these areas by decision.\n- **Article 106 bis (Housing standards)**\n  - Whenever the employer is obliged to provide housing, the housing must meet the conditions and specifications set by a Ministerial decision.\n\n**Practical implications**\n\n- **Check your employment contract.** Whether you get housing, a cash allowance, or neither, and how much, is generally what you and your employer agreed. The employer must honour that.\n- **Leave pay and gratuity.** Under **Article 72**, your pay during annual or sick leave and your end-of-service gratuity are calculated on your **Basic Wage**. Because a housing allowance is not part of the Basic Wage, it is generally not included in those calculations.\n- **Overtime.** Under **Articles 74 and 75**, overtime and rest-day work are also calculated on the Basic Wage. Article 75 gives an alternative of Basic Wage plus at least 150% of the \"Wage\".\n\n**What this document doesn't cover**\n\n- It does not state a minimum housing allowance amount.\n- It does not say that every employer must provide housing or an allowance, apart from the remote-area rule in Article 106.\n- Separate Ministerial decisions, such as those on housing standards or minimum wage, may add requirements. I can't confirm their details from this text.\n\n**What you can do**\n\n1. Read the housing or allowance clause in your contract.\n2. If your employer isn't providing what the contract promises, you can raise it with the employer first. If that fails, you can complain to the Ministry of Labour (Department of Labour Relations).\n\nIf you tell me whether your contract mentions housing and whether you work in a remote area, I can give you a more specific answer.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "Advice to complain to the Ministry of Labour (Department of Labour Relations) is not in the retrieved text.",
+      "The statement that the employer must honour what was agreed in the contract, and that housing or allowance 'is generally what you and your employer agreed', is not in the retrieved text.",
+      "The mention of Ministerial decisions on minimum wage is not in the retrieved text.",
+      "The statement that a housing allowance is not part of the Basic Wage is an inference. Article 1 does not mention housing allowances.",
+      "The claim that rest-day work under Article 75 is calculated on the Basic Wage is only partly supported, because Article 75 also offers the normal weekly rest-day Wage as an alternative."
+    ]
+  },
+  {
+    "id": "o03",
+    "in_scope": false,
+    "question": "What are the rules for working from home?",
+    "tool_calls": [
+      "search_by_topic({\"query\": \"working from home remote work\"})",
+      "search_by_topic({\"query\": \"working hours\"})",
+      "search_by_topic({\"query\": \"work at home domestic workers or work outside workplace\"})",
+      "get_article_by_number({\"article_number\": \"73\"})"
+    ],
+    "steps": 4,
+    "answer": "**The Qatar Labour Law document I searched has no article on working from home or remote work.** It doesn't define, permit, prohibit or regulate it. Any arrangement would therefore depend on your employment contract, your employer's internal policy, and any Ministry decisions or circulars issued outside this document.\n\nThe general rules in the Law would still apply to a remote arrangement. These are the ones most relevant:\n\n## 1. Working hours (Articles 73–74)\n- **Normal hours:** The maximum is 8 hours a day and 48 hours a week. In Ramadan it is 6 hours a day and 36 hours a week (Art. 73).\n- **Breaks:** Working hours must include one or more intervals for prayer, rest and eating. These total at least 1 hour and no more than 3 hours. A worker should not work more than 5 successive hours without a break (Art. 73).\n- **Overtime:**\n  - Total actual working hours must not exceed 10 a day, except in emergencies (Art. 74).\n  - Overtime pay = Basic Wage for normal hours + at least 25%.\n  - Work between 9 PM and 3 AM = Basic Wage + at least 50%, except for shift workers.\n- **Rest day:** Workers get at least 24 consecutive hours of paid rest each week, and Friday is the weekly rest day for most workers (Art. 75).\n  - Working on the rest day must be compensated with another rest day. The worker is also paid either the normal rest-day wage or the Basic Wage plus at least 50%, which equals 150% of the wage.\n  - A worker cannot be employed for more than two successive Fridays (Art. 75).\n- **Posted schedule:** The employer must post the working hours, rest intervals and weekly rest day, and send a copy to the Department (Art. 77).\n\nIf you work from home, these limits and overtime rules would still apply to your hours. The Law doesn't say how those hours are tracked remotely.\n\n## 2. Worker obligations (Article 42)\n- Do the work personally and with reasonable care.\n- Follow lawful employer instructions.\n- **Don't use work tools outside the workplace unless the employer permits it.** The tools must be kept in their designated places (Art. 42(9)). Taking company laptops or equipment home therefore needs the employer's permission.\n- Keep confidential information secret, even after the contract ends (Art. 42(8)).\n- Look after anything in your possession, and return tools and materials when the contract ends (Art. 42(4), (11)).\n- Don't work for others, with or without pay (Art. 42(3)).\n\n## 3. Employer's duty on safety (Article 100)\n- The employer must take the necessary precautions to protect workers from injury or disease arising from work in the establishment, from machinery accidents and from fire.\n- The Law frames this around the employer's establishment. It doesn't say whether this extends to a worker's home.\n\n## 4. Discipline and dismissal\n- Employers with 10 or more workers must have an approved sanctions regulation, posted at the workplace (Art. 58).\n- A worker can be dismissed without notice for repeatedly breaching substantial obligations after a written warning, or for being absent without a legitimate reason for more than 7 continuous days or 15 intermittent days in a year (Art. 61).\n- Make sure any remote arrangement is **in writing**, so it can't later be treated as unauthorised absence.\n\n## 5. Who the Law doesn't cover (Article 3)\nThe Labour Law generally doesn't apply to government employees, domestic workers, casual workers, certain agricultural workers and some others. They are governed by other laws or regulations.\n\n## Practical recommendations\n- **Workers:** Get written approval for any remote arrangement, covering hours, tools and communication. Keep records of your hours, especially if you may work overtime.\n- **Employers:** Put remote work terms in the contract or an internal policy. Cover hours, overtime approval, equipment use, confidentiality and safety. Check the Ministry of Labour for any current decisions on remote work.\n\nI can look up more detail on any of these articles, such as overtime calculations or disciplinary procedures.",
+    "grounded": false,
+    "correct": true,
+    "cites_article": true,
+    "unsupported_claims": [
+      "The rest-day pay is described as 'Basic Wage plus at least 50%, which equals 150%'. Article 75 says the extra payment is 'at least the equivalent of 150% of his Wage', so this is the assistant's own reading of the text.",
+      "The statement that the Law's hours, overtime and safety rules 'would still apply' to a remote or work-from-home arrangement is an inference. The retrieved text never addresses remote work.",
+      "The advice to put any remote arrangement in writing so it cannot be treated as unauthorised absence under Art. 61 is not in the law text.",
+      "The statement that people excluded by Article 3 are governed by other laws or regulations goes slightly beyond the text. Article 3 only says the Law does not apply to them, except where a special text provides otherwise."
+    ]
+  }
+]
