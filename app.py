@@ -1,8 +1,5 @@
 import streamlit as st
 import anthropic
-import fitz
-import re
-import os
 
 st.set_page_config(
     page_title="Qatar Labour Law Assistant",
@@ -21,10 +18,12 @@ def check_password():
         password = st.text_input("Password", type="password")
         if st.button("Login"):
             try:
-                correct = st.secrets.get("APP_PASSWORD", "qatar2022")
-            except:
-                correct = "qatar2024"
-            if password == correct:
+                correct = st.secrets.get("APP_PASSWORD", "")
+            except Exception:
+                correct = ""
+            if not correct:
+                st.error("APP_PASSWORD is not configured. Add it to the app's secrets.")
+            elif password == correct:
                 st.session_state.authenticated = True
                 st.rerun()
             else:
@@ -33,52 +32,13 @@ def check_password():
 
 check_password()
 
-# --- Article-based chunking ---
-def chunk_by_article(text):
-    pattern = r'(?=Article\s*\(\d+\))'
-    parts = re.split(pattern, text, flags=re.IGNORECASE)
-    chunks = []
-    for part in parts:
-        part = part.strip()
-        if not part:
-            continue
-        words = part.split()
-        if len(words) <= 600:
-            chunks.append(part)
-        else:
-            for i in range(0, len(words), 500):
-                sub = " ".join(words[i:i+550])
-                if sub.strip():
-                    chunks.append(sub)
-    return chunks
-
-
-# --- Tool functions ---
-def search_by_topic(query, chunks, n=5):
-    """Search chunks by keyword relevance"""
-    query_words = set(query.lower().split())
-    scored = []
-    for chunk in chunks:
-        chunk_words = set(chunk.lower().split())
-        score = len(query_words & chunk_words)
-        if score > 0:
-            scored.append((score, chunk))
-    scored.sort(reverse=True)
-    return [c for _, c in scored[:n]]
-
-def get_article_by_number(article_num, chunks):
-    """Get specific article by number — direct text match"""
-    pattern = f"Article ({article_num})"
-    results = [c for c in chunks if pattern in c]
-    return results[:2] if results else [f"Article ({article_num}) was not found in the provided law document."]
-
-def compare_articles(article_numbers, chunks):
-    """Get multiple articles for comparison"""
-    results = []
-    for num in article_numbers:
-        articles = get_article_by_number(num, chunks)
-        results.extend(articles)
-    return results
+# --- Retrieval core (shared with mcp_server.py and run_evals.py) ---
+from law_retrieval import (
+    search_by_topic,
+    get_article_by_number,
+    compare_articles,
+    load_chunks as _load_chunks,
+)
 
 
 # --- Tool definitions for Claude ---
@@ -216,37 +176,11 @@ INSTRUCTIONS:
 # --- Load PDF ---
 @st.cache_resource
 def load_chunks():
-    pdf_options = [
-        "Qatar_Labor_Law_As_of_2024_1728321402.pdf",
-        "qatar_labour_law.pdf"
-    ]
-    pdf_path = None
-    for name in pdf_options:
-        if os.path.exists(name):
-            pdf_path = name
-            break
-
-    if not pdf_path:
+    try:
+        return _load_chunks()
+    except FileNotFoundError:
         st.error("PDF file not found.")
         st.stop()
-
-    doc = fitz.open(pdf_path)
-    full_text = ""
-    for page in doc:
-        full_text += page.get_text()
-
-    chunks = chunk_by_article(full_text)
-
-    if len(chunks) < 10:
-        words = full_text.split()
-        chunks = []
-        i = 0
-        while i < len(words):
-            chunk = " ".join(words[i:i+500])
-            chunks.append(chunk)
-            i += 450
-
-    return chunks, len(chunks), pdf_path
 
 
 # --- Sidebar ---

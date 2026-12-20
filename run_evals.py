@@ -16,8 +16,8 @@ Usage (from the repo root):
                                               # unscoped API key? also set ANTHROPIC_WORKSPACE_ID
     python evals/run_evals.py --semantic      # also semantic search via ChromaDB, if installed
 
-The retrieval and tool functions are loaded straight from app.py, so the numbers
-always describe the code that is actually deployed.
+The retrieval and tool functions are imported from law_retrieval.py (shared by app.py
+and mcp_server.py), so the numbers always describe the code that is actually deployed.
 """
 
 import argparse
@@ -40,20 +40,16 @@ K = 5  # search_by_topic returns 5 chunks, so we score the top 5
 
 
 # ----------------------------------------------------------------------------
-# Load the real functions from app.py (everything between the chunking marker and
-# the tool definitions), without running the Streamlit UI.
+# Load the real retrieval functions. They live in law_retrieval.py, which app.py
+# and mcp_server.py both import, so the numbers describe the deployed code.
 # ----------------------------------------------------------------------------
 def load_app_functions():
-    if not (ROOT / "app.py").exists():
-        sys.exit(f"app.py not found. Put run_evals.py next to app.py or in an evals/ folder inside the repo. Looked in: {ROOT}")
-    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    sys.path.insert(0, str(ROOT))
     try:
-        body = src.split("# --- Article-based chunking ---")[1].split("# --- Tool definitions")[0]
-    except IndexError:
-        sys.exit("Could not find the chunking/tool section markers in app.py.")
-    ns = {"re": re}
-    exec(body, ns)
-    return ns
+        import law_retrieval
+    except ImportError:
+        sys.exit(f"law_retrieval.py not found. Put run_evals.py next to it or in an evals/ folder inside the repo. Looked in: {ROOT}")
+    return vars(law_retrieval)
 
 
 TEXT_FALLBACK = "law_text_2024.txt"  # the PDF's text, pre-extracted with PyMuPDF
