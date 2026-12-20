@@ -20,5 +20,9 @@ COPY Qatar_Labor_Law_As_of_2024_1728321402.pdf law_text_2024.txt ./
 RUN useradd --create-home appuser
 USER appuser
 
+# Download the embedding model and build the indexes at build time, so the
+# container starts fast and fails the build if hybrid search can't load.
+RUN python -c "import law_retrieval as L; m = L.warm_up(); assert m == 'hybrid', m; print('search:', m)"
+
 EXPOSE 8000
 CMD ["python", "mcp_server.py"]

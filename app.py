@@ -38,6 +38,8 @@ from law_retrieval import (
     get_article_by_number,
     compare_articles,
     load_chunks as _load_chunks,
+    warm_up,
+    search_mode,
 )
 
 
@@ -177,7 +179,9 @@ INSTRUCTIONS:
 @st.cache_resource
 def load_chunks():
     try:
-        return _load_chunks()
+        loaded = _load_chunks()
+        warm_up()  # builds the BM25 and embedding indexes (downloads the model once)
+        return loaded
     except FileNotFoundError:
         st.error("PDF file not found.")
         st.stop()
@@ -240,7 +244,7 @@ st.divider()
 with st.spinner("Loading Qatar Labour Law database..."):
     all_chunks, chunk_count, pdf_used = load_chunks()
 
-st.caption(f"📄 Loaded {chunk_count} legal sections · Agentic RAG v2")
+st.caption(f"📄 Loaded {chunk_count} legal sections · {search_mode()} search · Agentic RAG v3")
 
 # --- Chat history ---
 if "messages" not in st.session_state:

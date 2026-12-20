@@ -4,17 +4,17 @@ Evaluation suite for the Qatar Labour Law Agent (app.py).
 Three evals:
   1. Article lookup accuracy - does get_article_by_number() return the full, real Article N?
   2. Topic retrieval quality - Hit@1, Recall@5 and MRR on a hand-labelled question set,
-     comparing the deployed BM25 search with the previous keyword-overlap search.
+     comparing the deployed hybrid search (BM25 + semantic, RRF) with BM25 alone,
+     semantic alone, and the original keyword-overlap search.
   3. End-to-end answer quality (optional, needs ANTHROPIC_API_KEY) - runs the real agent
      loop headlessly and uses Claude as a judge for groundedness, correctness, citations
      and "says not covered" on out-of-scope questions.
 
 Usage (from the repo root):
-    pip install pymupdf rank_bm25 anthropic
+    pip install pymupdf rank_bm25 chromadb "tokenizers<1" anthropic
     python evals/run_evals.py                 # evals 1 and 2, free, no API key
     python evals/run_evals.py --llm           # also eval 3 (costs API credits)
                                               # unscoped API key? also set ANTHROPIC_WORKSPACE_ID
-    python evals/run_evals.py --semantic      # also semantic search via ChromaDB, if installed
 
 The retrieval and tool functions are imported from law_retrieval.py (shared by app.py
 and mcp_server.py), so the numbers always describe the code that is actually deployed.
@@ -143,18 +143,6 @@ def legacy_search_by_topic(query, chunks, n=K):
 def legacy_get_article_by_number(article_num, chunks):
     results = [c for c in chunks if f"Article ({article_num})" in c]
     return results[:2] if results else [f"Article ({article_num}) was not found in the provided law document."]
-
-
-class ChromaRetriever:
-    def __init__(self, chunks):
-        import chromadb
-        client = chromadb.EphemeralClient()
-        col = client.create_collection(name="eval_chunks")
-        col.add(documents=chunks, ids=[f"c{i}" for i in range(len(chunks))])
-        self.col = col
-
-    def __call__(self, query, n=K):
-        return self.col.query(query_texts=[query], n_results=n)["documents"][0]
 
 
 # ----------------------------------------------------------------------------
@@ -305,7 +293,7 @@ def eval_answers(app, chunks, articles, gold, model, judge_model):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true", help="run the end-to-end answer eval (needs ANTHROPIC_API_KEY)")
-    ap.add_argument("--semantic", action="store_true", help="also test ChromaDB semantic search")
+    ap.add_argument("--semantic", action="store_true", help="(kept for compatibility; semantic and hybrid now always run when available)")
     ap.add_argument("--model", default="claude-sonnet-5-5", help="model the agent uses (claude-sonnet-4-5 was retired on 2026-11-30)")
     ap.add_argument("--judge-model", default="claude-sonnet-5-5")
     args = ap.parse_args()
@@ -333,14 +321,18 @@ def main():
     eval_article_lookup(legacy_get_article_by_number, legacy_chunks, articles, "substring lookup (previous)")
 
     print(f"\n[2] Topic retrieval on {len(questions)} labelled questions (top {K})")
-    eval_retrieval("BM25 + stopwords (current)", lambda q: app["search_by_topic"](q, app_chunks), questions, articles)
+    bm25 = lambda q: [app_chunks[i] for i in app["bm25_search"](q, app_chunks, K)]
     eval_retrieval("keyword overlap (previous)", lambda q: legacy_search_by_topic(q, legacy_chunks), questions, articles)
-    fixed_chunks = app_chunks
-    if args.semantic:
-        try:
-            eval_retrieval("ChromaDB semantic, fixed chunks", ChromaRetriever(fixed_chunks), questions, articles)
-        except Exception as e:
-            print(f"  ChromaDB semantic search skipped: {e}")
+    eval_retrieval("BM25 + stopwords", bm25, questions, articles)
+    try:
+        app["semantic_search"]("annual leave", app_chunks, 1)  # loads the embedding model
+    except Exception as e:
+        print(f"  Semantic and hybrid search skipped, embedding model unavailable: {type(e).__name__}: {e}")
+        print("  (pip install chromadb \"tokenizers<1\" and allow the model download from chroma-onnx-models.s3.amazonaws.com)")
+    else:
+        semantic = lambda q: [app_chunks[i] for i in app["semantic_search"](q, app_chunks, K)]
+        eval_retrieval("semantic (ChromaDB embeddings)", semantic, questions, articles)
+        eval_retrieval("hybrid BM25 + semantic, RRF (current)", lambda q: app["search_by_topic"](q, app_chunks), questions, articles)
 
     if args.llm:
         if not os.environ.get("ANTHROPIC_API_KEY"):

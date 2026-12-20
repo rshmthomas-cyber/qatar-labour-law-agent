@@ -1,6 +1,7 @@
 streamlit
 anthropic
-chromadb==0.4.24
 pymupdf
-numpy==1.26.4
 rank_bm25
+chromadb>=1.0
+# tokenizers 1.0 removed an API ChromaDB still uses (enable_truncation)
+tokenizers<1
