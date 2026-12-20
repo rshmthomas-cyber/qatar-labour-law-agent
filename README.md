@@ -120,17 +120,19 @@ The app has no default password. If `APP_PASSWORD` is not set, login is refused.
   - **Hybrid** (BM25 + semantic merged with reciprocal rank fusion) is also available. Set
     `SEARCH_MODE=hybrid` (or `bm25`) as an environment variable to switch.
 
-Measured with `run_evals.py` on 141 Articles and 24 hand-labelled questions:
+Measured with `run_evals.py` on 44 hand-labelled questions (top 5 results):
 
 | | Keyword overlap (original) | BM25 | **Semantic (current)** | Hybrid (RRF) |
 |---|---|---|---|---|
-| Topic search, right Article ranked 1st (Hit@1) | 29% | 54% | **75%** | 67% |
-| Topic search, right Article in top 5 (Recall@5) | 58% | 83% | **85%** | 83% |
-| MRR | 0.38 | 0.66 | **0.81** | 0.74 |
+| Right Article ranked 1st (Hit@1) | 20% | 52% | **68%** | 70% |
+| Right Article in top 5 (Recall@5) | 43% | 82% | **88%** | 86% |
+| MRR | 0.28 | 0.65 | **0.77** | 0.77 |
 
-Hybrid search was tried and measured but not adopted: with equal weights, BM25 pulled some
-right answers down the ranking. With only 24 labelled questions, the weights were not tuned
-to this set, which would overfit it. A larger eval set is the next step before revisiting.
+Hybrid search was measured twice and not adopted. On the first 24 questions it scored below
+semantic search (Hit@1 67% vs 75%). On the expanded 44-question set the two tie: hybrid ranks
+one more question first, semantic finds one more in the top 5, and MRR is identical. With no
+clear gain, the simpler semantic search stays the default. Weights were not tuned to the eval
+set, which would overfit it.
 
 Article lookup returns the full Article for 141/141 Articles (previously 93%).
 
