@@ -4,7 +4,7 @@ Evaluation suite for the Qatar Labour Law Agent (app.py).
 Three evals:
   1. Article lookup accuracy - does get_article_by_number() return the full, real Article N?
   2. Topic retrieval quality - Hit@1, Recall@5 and MRR on a hand-labelled question set,
-     comparing the app's current keyword search with BM25 and a fixed chunker.
+     comparing the deployed BM25 search with the previous keyword-overlap search.
   3. End-to-end answer quality (optional, needs ANTHROPIC_API_KEY) - runs the real agent
      loop headlessly and uses Claude as a judge for groundedness, correctness, citations
      and "says not covered" on out-of-scope questions.
@@ -113,50 +113,36 @@ def chunk_is_relevant(chunk, prints):
 # ----------------------------------------------------------------------------
 # Alternative chunker and retrievers to compare against the deployed ones
 # ----------------------------------------------------------------------------
-def chunk_by_real_headings(text, max_words=600, step=500, window=550):
-    parts = re.split(r"(?=Article\s*\(\d+\)\d{0,2}[ \t]*\n)", text)
+# Previous retrieval (keyword overlap + simple Article split), kept as a baseline.
+def legacy_chunk_by_article(text):
+    parts = re.split(r'(?=Article\s*\(\d+\))', text, flags=re.IGNORECASE)
     chunks = []
     for part in parts:
         part = part.strip()
         if not part:
             continue
         words = part.split()
-        if len(words) <= max_words:
+        if len(words) <= 600:
             chunks.append(part)
         else:
-            for i in range(0, len(words), step):
-                chunks.append(" ".join(words[i:i + window]))
+            for i in range(0, len(words), 500):
+                sub = " ".join(words[i:i + 550])
+                if sub.strip():
+                    chunks.append(sub)
     return chunks
 
 
-def get_article_by_heading(article_num, chunks):
-    """Lookup that only accepts a chunk that STARTS with the heading, so a cross-reference
-    like 'see Article (51) of this Law' inside another article can't be returned."""
-    head = re.compile(rf"^\s*Article\s*\({re.escape(str(article_num))}\)\d{{0,2}}\s")
-    results = [c for c in chunks if head.match(c)]
-    return results[-1:] if results else [f"Article ({article_num}) was not found in the provided law document."]
+def legacy_search_by_topic(query, chunks, n=K):
+    query_words = set(query.lower().split())
+    scored = [(len(query_words & set(c.lower().split())), c) for c in chunks]
+    scored = [x for x in scored if x[0] > 0]
+    scored.sort(reverse=True)
+    return [c for _, c in scored[:n]]
 
 
-STOPWORDS = set("""a an the is are am do does did i my me we our you your can could should would
-must have has had to of in on for at by with and or if what how when where which who whom
-be been being it its this that these those there their they them from as before after
-during about into than then so not no any each per get gets much many""".split())
-
-
-def tokens(s):
-    return [w for w in re.findall(r"[a-z]+", s.lower()) if w not in STOPWORDS]
-
-
-class BM25Retriever:
-    def __init__(self, chunks):
-        from rank_bm25 import BM25Okapi
-        self.chunks = chunks
-        self.bm25 = BM25Okapi([tokens(c) for c in chunks])
-
-    def __call__(self, query, n=K):
-        scores = self.bm25.get_scores(tokens(query))
-        order = sorted(range(len(scores)), key=lambda i: -scores[i])
-        return [self.chunks[i] for i in order[:n]]
+def legacy_get_article_by_number(article_num, chunks):
+    results = [c for c in chunks if f"Article ({article_num})" in c]
+    return results[:2] if results else [f"Article ({article_num}) was not found in the provided law document."]
 
 
 class ChromaRetriever:
@@ -333,24 +319,23 @@ def main():
     questions = gold["topic_questions"]
 
     app_chunks = app["chunk_by_article"](text)
-    fixed_chunks = chunk_by_real_headings(text)
+    legacy_chunks = legacy_chunk_by_article(text)
 
     print(f"PDF: {pdf}")
-    print(f"Real Articles found: {len(articles)}   chunks (app.py): {len(app_chunks)}   chunks (fixed headings): {len(fixed_chunks)}")
+    print(f"Real Articles found: {len(articles)}   chunks (current): {len(app_chunks)}   chunks (previous): {len(legacy_chunks)}")
     oos_terms = {"passport": "passport", "housing allowance": "housing allowance", "working from home": "from home"}
     for label, term in oos_terms.items():
         if term in text.lower():
             print(f"  NOTE: '{term}' appears in the PDF - re-check whether out-of-scope label for '{label}' is right.")
 
     print("\n[1] Article lookup accuracy, Articles 5-145")
-    eval_article_lookup(app["get_article_by_number"], app_chunks, articles, "app.py lookup + chunks (current)")
-    eval_article_lookup(app["get_article_by_number"], fixed_chunks, articles, "app.py lookup, fixed chunks")
-    eval_article_lookup(get_article_by_heading, fixed_chunks, articles, "heading-anchored lookup, fixed chunks")
+    eval_article_lookup(app["get_article_by_number"], app_chunks, articles, "heading-anchored lookup (current)")
+    eval_article_lookup(legacy_get_article_by_number, legacy_chunks, articles, "substring lookup (previous)")
 
     print(f"\n[2] Topic retrieval on {len(questions)} labelled questions (top {K})")
-    eval_retrieval("keyword overlap, app.py chunks (current)", lambda q: app["search_by_topic"](q, app_chunks), questions, articles)
-    eval_retrieval("keyword overlap, fixed chunks", lambda q: app["search_by_topic"](q, fixed_chunks), questions, articles)
-    eval_retrieval("BM25 + stopwords, fixed chunks", BM25Retriever(fixed_chunks), questions, articles)
+    eval_retrieval("BM25 + stopwords (current)", lambda q: app["search_by_topic"](q, app_chunks), questions, articles)
+    eval_retrieval("keyword overlap (previous)", lambda q: legacy_search_by_topic(q, legacy_chunks), questions, articles)
+    fixed_chunks = app_chunks
     if args.semantic:
         try:
             eval_retrieval("ChromaDB semantic, fixed chunks", ChromaRetriever(fixed_chunks), questions, articles)
