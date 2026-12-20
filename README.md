@@ -8,7 +8,7 @@ It answers natural-language questions with Article-level citations, and it is av
   client (Claude Desktop, Claude Code, Cursor, an ADK or LangGraph agent) can use them.
 
 ## Tech Stack
-Python | Claude API (tool use) | Streamlit | MCP (Python SDK) | PyMuPDF | Docker
+Python | Claude API (tool use) | BM25 (rank_bm25) | Streamlit | MCP (Python SDK) | PyMuPDF | Docker
 
 <img width="1920" height="1080" alt="Screenshot (98)" src="https://github.com/user-attachments/assets/6440b129-5f34-4258-8e2c-4701db6048c6" />
 
@@ -19,7 +19,7 @@ hr-law-assistant.streamlit.app
 
 | File | What it does |
 |---|---|
-| `law_retrieval.py` | Retrieval core: PDF loading, Article-based chunking, and the three tools. No UI code. |
+| `law_retrieval.py` | Retrieval core: PDF loading, Article-heading chunking, BM25 search and the three tools. No UI code. |
 | `app.py` | Streamlit chat app with the agentic tool-use loop. |
 | `mcp_server.py` | MCP server exposing the tools (stdio or streamable HTTP). |
 | `run_evals.py`, `gold_set.json` | Evaluation suite: Article lookup accuracy, retrieval Hit@1 / Recall@5 / MRR, optional LLM-judged answers. |
@@ -107,6 +107,23 @@ ANTHROPIC_API_KEY = "sk-ant-..."
 ```
 
 The app has no default password. If `APP_PASSWORD` is not set, login is refused.
+
+## Retrieval
+
+- **Chunking:** the law is split at real Article headings (`Article (N)` at the end of a line), so a
+  cross-reference like "see Article (51) of this Law" never splits an Article in two.
+- **Article lookup:** returns the section that *starts* with the requested heading.
+- **Topic search:** BM25 with stopword removal. Rare, specific words (e.g. "gratuity") count more
+  than common ones, and long sections don't win just by being long.
+
+Measured with `run_evals.py` on 141 Articles and 24 hand-labelled questions:
+
+| | Previous (keyword overlap) | Current (BM25 + heading chunks) |
+|---|---|---|
+| Article lookup, full Article returned | 93% | **100%** |
+| Topic search, right Article ranked 1st (Hit@1) | 29% | **54%** |
+| Topic search, right Article in top 5 (Recall@5) | 58% | **83%** |
+| MRR | 0.38 | **0.66** |
 
 ## Evaluation
 

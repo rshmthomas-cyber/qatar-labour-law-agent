@@ -21,50 +21,77 @@ TEXT_FALLBACK = "law_text_2024.txt"  # the PDF's text, pre-extracted with PyMuPD
 
 
 # --- Article-based chunking ---
-def chunk_by_article(text):
-    pattern = r'(?=Article\s*\(\d+\))'
-    parts = re.split(pattern, text, flags=re.IGNORECASE)
+# A real heading is "Article (N)" ending its line, optionally followed by a footnote
+# number, e.g. "Article (51)12\n". Cross-references such as "Article (51) of this Law"
+# are not headings, so they don't split an Article in two.
+HEADING_SPLIT = re.compile(r"(?=Article\s*\(\d+\)\d{0,2}[ \t]*\n)")
+
+
+def chunk_by_article(text, max_words=600, step=500, window=550):
     chunks = []
-    for part in parts:
+    for part in HEADING_SPLIT.split(text):
         part = part.strip()
         if not part:
             continue
         words = part.split()
-        if len(words) <= 600:
+        if len(words) <= max_words:
             chunks.append(part)
         else:
-            for i in range(0, len(words), 500):
-                sub = " ".join(words[i:i+550])
-                if sub.strip():
-                    chunks.append(sub)
+            for i in range(0, len(words), step):
+                chunks.append(" ".join(words[i:i + window]))
     return chunks
+
+
+# --- BM25 keyword search ---
+STOPWORDS = set("""a an the is are am do does did i my me we our you your can could should would
+must have has had to of in on for at by with and or if what how when where which who whom
+be been being it its this that these those there their they them from as before after
+during about into than then so not no any each per get gets much many""".split())
+
+
+def tokens(text):
+    return [w for w in re.findall(r"[a-z]+", text.lower()) if w not in STOPWORDS]
+
+
+_bm25_cache = {}
+
+
+def _bm25_for(chunks):
+    """Build the BM25 index once per chunk list and reuse it."""
+    key = id(chunks)
+    cached = _bm25_cache.get(key)
+    if cached is None or cached[0] is not chunks:
+        from rank_bm25 import BM25Okapi
+        cached = (chunks, BM25Okapi([tokens(c) for c in chunks]))
+        _bm25_cache[key] = cached
+    return cached[1]
 
 
 # --- Tool functions ---
 def search_by_topic(query, chunks, n=5):
-    """Search chunks by keyword relevance"""
-    query_words = set(query.lower().split())
-    scored = []
-    for chunk in chunks:
-        chunk_words = set(chunk.lower().split())
-        score = len(query_words & chunk_words)
-        if score > 0:
-            scored.append((score, chunk))
-    scored.sort(reverse=True)
-    return [c for _, c in scored[:n]]
+    """Rank chunks with BM25: rare words weigh more, long chunks don't win by length."""
+    query_tokens = tokens(query)
+    if not query_tokens:
+        return []
+    scores = _bm25_for(chunks).get_scores(query_tokens)
+    order = sorted(range(len(chunks)), key=lambda i: -scores[i])
+    return [chunks[i] for i in order[:n] if scores[i] > 0]
+
 
 def get_article_by_number(article_num, chunks):
-    """Get specific article by number — direct text match"""
-    pattern = f"Article ({article_num})"
-    results = [c for c in chunks if pattern in c]
-    return results[:2] if results else [f"Article ({article_num}) was not found in the provided law document."]
+    """Return the chunk that STARTS with the Article heading, so a cross-reference
+    such as 'see Article (51) of this Law' inside another Article is never returned."""
+    head = re.compile(rf"^\s*Article\s*\({re.escape(str(article_num))}\)\d{{0,2}}\s")
+    results = [c for c in chunks if head.match(c)]
+    # Articles 1-4 appear twice (promulgating law, then the Labour Law); the last is the Labour Law's.
+    return results[-1:] if results else [f"Article ({article_num}) was not found in the provided law document."]
+
 
 def compare_articles(article_numbers, chunks):
     """Get multiple articles for comparison"""
     results = []
     for num in article_numbers:
-        articles = get_article_by_number(num, chunks)
-        results.extend(articles)
+        results.extend(get_article_by_number(num, chunks))
     return results
 
 

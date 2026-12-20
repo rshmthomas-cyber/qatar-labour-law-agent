@@ -1,2 +1,3 @@
 mcp[cli]>=1.12,<2
 pymupdf
+rank_bm25
