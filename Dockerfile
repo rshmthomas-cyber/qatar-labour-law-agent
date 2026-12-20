@@ -21,8 +21,8 @@ RUN useradd --create-home appuser
 USER appuser
 
 # Download the embedding model and build the indexes at build time, so the
-# container starts fast and fails the build if hybrid search can't load.
-RUN python -c "import law_retrieval as L; m = L.warm_up(); assert m == 'hybrid', m; print('search:', m)"
+# container starts fast and fails the build if the embedding model can't load.
+RUN python -c "import law_retrieval as L; m = L.warm_up(); assert m != 'bm25', 'embedding model failed to load'; print('search:', m)"
 
 EXPOSE 8000
 CMD ["python", "mcp_server.py"]

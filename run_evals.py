@@ -4,8 +4,8 @@ Evaluation suite for the Qatar Labour Law Agent (app.py).
 Three evals:
   1. Article lookup accuracy - does get_article_by_number() return the full, real Article N?
   2. Topic retrieval quality - Hit@1, Recall@5 and MRR on a hand-labelled question set,
-     comparing the deployed hybrid search (BM25 + semantic, RRF) with BM25 alone,
-     semantic alone, and the original keyword-overlap search.
+     comparing semantic search (deployed default), hybrid BM25 + semantic (RRF),
+     BM25 alone, and the original keyword-overlap search.
   3. End-to-end answer quality (optional, needs ANTHROPIC_API_KEY) - runs the real agent
      loop headlessly and uses Claude as a judge for groundedness, correctness, citations
      and "says not covered" on out-of-scope questions.
@@ -331,8 +331,9 @@ def main():
         print("  (pip install chromadb \"tokenizers<1\" and allow the model download from chroma-onnx-models.s3.amazonaws.com)")
     else:
         semantic = lambda q: [app_chunks[i] for i in app["semantic_search"](q, app_chunks, K)]
-        eval_retrieval("semantic (ChromaDB embeddings)", semantic, questions, articles)
-        eval_retrieval("hybrid BM25 + semantic, RRF (current)", lambda q: app["search_by_topic"](q, app_chunks), questions, articles)
+        hybrid = lambda q: [app_chunks[i] for i in app["hybrid_search"](q, app_chunks, K)]
+        eval_retrieval(f"semantic{' (current)' if app['SEARCH_MODE'] == 'semantic' else ''}", semantic, questions, articles)
+        eval_retrieval(f"hybrid BM25 + semantic, RRF{' (current)' if app['SEARCH_MODE'] == 'hybrid' else ''}", hybrid, questions, articles)
 
     if args.llm:
         if not os.environ.get("ANTHROPIC_API_KEY"):

@@ -109,7 +109,7 @@ def law_info() -> str:
         "Qatar Labour Law No. (14) of 2004 and the amendments thereof (as of 2024).\n"
         f"Source file: {source}\n"
         f"Sections indexed: {count} (chunked by Article heading)\n"
-        f"Topic search: {law_retrieval.search_mode()} (BM25 + semantic, reciprocal rank fusion)\n"
+        f"Topic search: {law_retrieval.search_mode()}\n"
         "For reference only. Not legal advice."
     )
 

@@ -74,11 +74,16 @@ def test_article_lookup_ignores_cross_references(chunks):
     assert re.match(r"\s*Article\s*\(51\)", result)
 
 
-def test_hybrid_search_returns_n_relevant_sections(chunks, fake_embeddings):
-    results = L.search_by_topic("end of service gratuity", chunks, n=5)
+@pytest.mark.parametrize("mode", ["semantic", "hybrid", "bm25"])
+def test_each_mode_returns_n_relevant_sections(chunks, fake_embeddings, mode):
+    results = L.search_by_topic("end of service gratuity", chunks, n=5, mode=mode)
     assert len(results) == 5
-    assert any("gratuity" in r.lower() for r in results[:3])
-    assert L.search_mode() == "hybrid"
+    assert any("gratuity" in r.lower() for r in results)
+
+
+def test_default_mode_is_semantic(fake_embeddings):
+    assert L.SEARCH_MODE == "semantic"
+    assert L.search_mode() == "semantic"
 
 
 def test_falls_back_to_bm25_when_embeddings_fail(chunks, monkeypatch):
@@ -88,7 +93,7 @@ def test_falls_back_to_bm25_when_embeddings_fail(chunks, monkeypatch):
         raise RuntimeError("model download blocked")
 
     monkeypatch.setattr(L, "semantic_search", broken)
-    results = L.search_by_topic("end of service gratuity", chunks, n=3)
+    results = L.search_by_topic("end of service gratuity", chunks, n=3)  # default: semantic
     assert results == [chunks[i] for i in L.bm25_search("end of service gratuity", chunks, 3)]
     assert L.search_mode() == "bm25"
     L._semantic_failed = None

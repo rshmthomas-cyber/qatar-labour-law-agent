@@ -6,11 +6,13 @@ This module has no Streamlit or MCP dependency, so the same code serves:
   - mcp_server.py   (the MCP server that exposes these functions as tools)
   - run_evals.py    (the evaluation suite)
 
-Topic search is hybrid: BM25 keyword ranking and semantic (embedding) ranking,
-merged with reciprocal rank fusion. If the embedding model can't load, it falls
-back to BM25 alone, so the app and MCP server keep working.
+Topic search defaults to semantic (embedding) search, which scored best in
+run_evals.py. Set SEARCH_MODE=hybrid or SEARCH_MODE=bm25 to switch. If the
+embedding model can't load, search falls back to BM25, so the app and MCP
+server keep working.
 """
 
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -140,31 +142,58 @@ def reciprocal_rank_fusion(rankings, k=RRF_K):
     return sorted(scores, key=lambda i: -scores[i])
 
 
+def _note_semantic_failure(e):
+    global _semantic_failed
+    _semantic_failed = f"{type(e).__name__}: {e}"
+    import logging
+    logging.getLogger(__name__).warning(
+        "Semantic search unavailable, using BM25 only (%s)", _semantic_failed)
+
+
 def hybrid_search(query, chunks, n=5):
     """BM25 + semantic, fused with RRF. Falls back to BM25 if embeddings are unavailable."""
-    global _semantic_failed
     keyword = bm25_search(query, chunks, CANDIDATES)
     if _semantic_failed is None:
         try:
             meaning = semantic_search(query, chunks, CANDIDATES)
             return reciprocal_rank_fusion([keyword, meaning])[:n]
         except Exception as e:  # model download blocked, library clash, etc.
-            _semantic_failed = f"{type(e).__name__}: {e}"
-            import logging
-            logging.getLogger(__name__).warning(
-                "Semantic search unavailable, using BM25 only (%s)", _semantic_failed)
+            _note_semantic_failure(e)
     return keyword[:n]
 
 
+MODES = ("semantic", "hybrid", "bm25")
+SEARCH_MODE = os.environ.get("SEARCH_MODE", "semantic").lower()
+if SEARCH_MODE not in MODES:
+    SEARCH_MODE = "semantic"
+
+
+def ranked_indices(query, chunks, n=5, mode=None):
+    """Chunk indices for a query, using the given mode (default: SEARCH_MODE)."""
+    mode = mode or SEARCH_MODE
+    if mode == "bm25":
+        return bm25_search(query, chunks, n)
+    if mode == "hybrid":
+        return hybrid_search(query, chunks, n)
+    if _semantic_failed is None:
+        try:
+            return semantic_search(query, chunks, n)
+        except Exception as e:
+            _note_semantic_failure(e)
+    return bm25_search(query, chunks, n)
+
+
 def search_mode():
-    """'hybrid' when embeddings work in this process, otherwise 'bm25'."""
-    return "bm25" if _semantic_failed else "hybrid"
+    """The mode actually in use: SEARCH_MODE, or 'bm25' if embeddings failed to load."""
+    if SEARCH_MODE == "bm25" or _semantic_failed:
+        return "bm25"
+    return SEARCH_MODE
 
 
 # --- Tool functions ---
-def search_by_topic(query, chunks, n=5):
-    """Find the n sections most relevant to a topic (hybrid BM25 + semantic search)."""
-    return [chunks[i] for i in hybrid_search(query, chunks, n)]
+def search_by_topic(query, chunks, n=5, mode=None):
+    """Find the n sections most relevant to a topic (semantic search by default)."""
+    return [chunks[i] for i in ranked_indices(query, chunks, n, mode)]
 
 
 def get_article_by_number(article_num, chunks):
@@ -236,5 +265,5 @@ def warm_up():
     """Load the law and build both indexes now, so the first question is fast.
     Downloads the embedding model on first run. Returns the search mode in use."""
     chunks, _, _ = load_chunks()
-    hybrid_search("annual leave", chunks, 1)
+    ranked_indices("annual leave", chunks, 1)
     return search_mode()
