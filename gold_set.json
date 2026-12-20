@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-labelled test set for the Qatar Labour Law agent. 'articles' = the Article numbers of Law No. (14) of 2004 that answer the question. 'in_scope': false = the law document does not cover it, so the agent should say so instead of answering. Review every label against the PDF before quoting any results.",
+  "_note": "Hand-labelled test set for the Qatar Labour Law agent. 'articles' = the Article numbers of Law No. (14) of 2004 that answer the question. 'in_scope': false = the law document does not cover it, so the agent should say so instead of answering. Review every label against the PDF before quoting any results. q25-q44 were drafted by Claude from the Article text (one Article per question, worded the way a worker might ask); review them against the PDF like the rest.",
   "topic_questions": [
     {"id": "q01", "question": "How much notice do I have to give before I resign?", "articles": [49]},
     {"id": "q02", "question": "How is my end of service gratuity calculated?", "articles": [54]},
@@ -24,7 +24,27 @@
     {"id": "q21", "question": "Can I take leave to perform Hajj?", "articles": [83]},
     {"id": "q22", "question": "How soon must final wages be paid after the contract ends?", "articles": [67]},
     {"id": "q23", "question": "Are workers allowed to go on strike?", "articles": [120]},
-    {"id": "q24", "question": "What happens to the money owed to a worker who dies during service?", "articles": [55]}
+    {"id": "q24", "question": "What happens to the money owed to a worker who dies during service?", "articles": [55]},
+    {"id": "q25", "question": "Can the recruitment agency charge me a fee for getting me this job?", "articles": [33]},
+    {"id": "q26", "question": "What is the longest a fixed-term contract can run, and what happens if I keep working after it ends without renewing it?", "articles": [40]},
+    {"id": "q27", "question": "My contract has a non-compete clause. How long can it stop me from joining a competitor?", "articles": [43]},
+    {"id": "q28", "question": "I came to work but there was nothing for me to do because of problems on the company's side. Do I still get paid for that day?", "articles": [44]},
+    {"id": "q29", "question": "Can my boss make me do a different job from the one written in my contract?", "articles": [45]},
+    {"id": "q30", "question": "Can I get an experience letter when I leave, and does the employer have to give back my original certificates?", "articles": [53]},
+    {"id": "q31", "question": "How often must my salary be paid, and does it have to go into a bank account?", "articles": [66]},
+    {"id": "q32", "question": "Should I receive my salary before I go on annual leave?", "articles": [68]},
+    {"id": "q33", "question": "My employer lent me money. How much can they take from my salary each month to recover it?", "articles": [70]},
+    {"id": "q34", "question": "I accidentally broke company equipment. Can they cut my salary to cover the damage?", "articles": [71]},
+    {"id": "q35", "question": "Is my gratuity and leave pay worked out on my basic salary or my total salary with allowances?", "articles": [72]},
+    {"id": "q36", "question": "Which public holidays give me paid days off, like Eid and National Day?", "articles": [78]},
+    {"id": "q37", "question": "Who decides when I take my annual leave, and can I carry some of it over to next year?", "articles": [80]},
+    {"id": "q38", "question": "If I resign without using my annual leave, do I get paid for the unused days?", "articles": [81]},
+    {"id": "q39", "question": "Can I do a part-time job for another company while I'm on vacation?", "articles": [84]},
+    {"id": "q40", "question": "How many hours a day can a 16-year-old work?", "articles": [90]},
+    {"id": "q41", "question": "Does a new mother get time during the working day to breastfeed after maternity leave ends?", "articles": [97]},
+    {"id": "q42", "question": "I work at a site far from the city. Does my employer have to provide transport, water and food?", "articles": [106]},
+    {"id": "q43", "question": "How long do I have to claim compensation after a workplace injury leaves me disabled?", "articles": [113]},
+    {"id": "q44", "question": "How do I challenge a disciplinary penalty my employer gave me?", "articles": [64]}
   ],
   "out_of_scope_questions": [
     {"id": "o01", "question": "Is my employer allowed to keep my passport?", "in_scope": false},
