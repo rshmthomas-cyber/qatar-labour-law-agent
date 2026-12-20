@@ -15,6 +15,7 @@ Run over HTTP (for Docker or remote clients):
 
 import argparse
 import os
+import sys
 
 from mcp.server.fastmcp import FastMCP
 
@@ -49,7 +50,7 @@ def _clean_article_number(value: str) -> str:
 
 @mcp.tool()
 def search_by_topic(query: str, max_results: int = 5) -> str:
-    """Search the Qatar Labour Law by topic or keyword.
+    """Search the Qatar Labour Law by topic, keyword or plain-language question.
 
     Use for general questions about rights, obligations, leave, salary,
     termination, working hours, gratuity and similar topics.
@@ -108,6 +109,7 @@ def law_info() -> str:
         "Qatar Labour Law No. (14) of 2004 and the amendments thereof (as of 2024).\n"
         f"Source file: {source}\n"
         f"Sections indexed: {count} (chunked by Article heading)\n"
+        f"Topic search: {law_retrieval.search_mode()}\n"
         "For reference only. Not legal advice."
     )
 
@@ -134,8 +136,10 @@ def main():
     parser.add_argument("--port", type=int, default=int(os.environ.get("MCP_PORT", "8000")))
     args = parser.parse_args()
 
-    # Load and chunk the law once at startup, so the first tool call is fast.
-    law_retrieval.load_chunks()
+    # Load the law and build the search indexes once at startup, so the first tool
+    # call is fast. Logs to stderr (stdout is the MCP channel in stdio mode).
+    mode = law_retrieval.warm_up()
+    print(f"qatar-labour-law MCP server ready (search: {mode})", file=sys.stderr)
 
     if args.transport != "stdio":
         mcp.settings.host = args.host
