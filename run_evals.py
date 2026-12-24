@@ -208,11 +208,16 @@ REFERENCE ARTICLE TEXT (the correct source{ref_note}):
 ASSISTANT'S ANSWER:
 {answer}
 
+Content the answer clearly labels as NOT from the law (a "Practical notes (not stated in the law)" section,
+or a worked example marked as an illustration with assumed figures) does not count against "grounded",
+unless it contradicts the retrieved law. Everything presented as what the law says must be supported.
+
 Grade strictly. Reply with JSON only, no other text:
-{{"grounded": true/false,      // every factual claim is supported by the retrieved law text
+{{"grounded": true/false,      // every claim presented as law is supported by the retrieved law text
   "correct": true/false,       // the answer agrees with the reference article (for out-of-scope: says the law does not cover it)
   "cites_article": true/false, // it names the right Article number(s) (for out-of-scope: true if it cites nothing made up)
-  "unsupported_claims": ["..."]}}"""
+  "unsupported_claims": ["..."],  // claims presented as law that the retrieved text does not support
+  "labelled_extras": true/false}}  // the answer has clearly labelled content that is not from the law"""
 
 
 JUDGE_CONTEXT_CHARS = 150_000  # ~40k tokens: room for every section a 6-step agent can retrieve
