@@ -215,6 +215,9 @@ Grade strictly. Reply with JSON only, no other text:
   "unsupported_claims": ["..."]}}"""
 
 
+JUDGE_CONTEXT_CHARS = 150_000  # ~40k tokens: room for every section a 6-step agent can retrieve
+
+
 def run_agent_headless(app, tools, system, question, chunks, client, model, max_steps=6):
     """Same loop as run_agent() in app.py, minus Streamlit, plus a step limit."""
     messages = [{"role": "user", "content": question}]
@@ -258,8 +261,13 @@ def eval_answers(app, chunks, articles, gold, model, judge_model):
     for q, in_scope in items:
         answer, retrieved, calls = run_agent_headless(app, tools_ns["tools"], system, q["question"], chunks, client, model)
         reference = "\n\n".join(articles[a] for a in q["articles"]) if in_scope else "(none - the law does not cover this)"
+        # The agent often retrieves the same section in several tool calls: show each once,
+        # in first-seen order, so the judge sees everything the agent read.
+        unique = list(dict.fromkeys(retrieved))
+        context = "\n\n---\n\n".join(unique)
+        truncated = len(context) > JUDGE_CONTEXT_CHARS
         prompt = JUDGE_PROMPT.format(
-            question=q["question"], context="\n\n---\n\n".join(retrieved)[:30000] or "(nothing retrieved)",
+            question=q["question"], context=context[:JUDGE_CONTEXT_CHARS] or "(nothing retrieved)",
             reference=reference[:8000], answer=answer,
             ref_note=f": Article(s) {q['articles']}" if in_scope else ": out of scope")
         resp = client.messages.create(model=judge_model, max_tokens=4000,
@@ -271,9 +279,10 @@ def eval_answers(app, chunks, articles, gold, model, judge_model):
         except Exception:
             v = {"grounded": None, "correct": None, "cites_article": None, "unsupported_claims": [verdict[:200]]}
         rows.append({"id": q["id"], "in_scope": in_scope, "question": q["question"], "tool_calls": calls,
-                     "steps": len(calls), "answer": answer, **v})
+                     "steps": len(calls), "sections_retrieved": len(retrieved), "sections_unique": len(unique),
+                     "context_chars": len(context), "context_truncated": truncated, "answer": answer, **v})
         print(f"  {q['id']}  grounded={v.get('grounded')}  correct={v.get('correct')}  "
-              f"cites={v.get('cites_article')}  tools={len(calls)}")
+              f"cites={v.get('cites_article')}  tools={len(calls)}{'  [judge context truncated]' if truncated else ''}")
 
     def rate(key, subset):
         vals = [r[key] for r in subset if r[key] is not None]
@@ -284,6 +293,9 @@ def eval_answers(app, chunks, articles, gold, model, judge_model):
     print(f"\n  In-scope ({len(ins)}):  grounded {rate('grounded', ins):.0%}   correct {rate('correct', ins):.0%}"
           f"   cites right Article {rate('cites_article', ins):.0%}")
     print(f"  Out-of-scope ({len(oos)}): correctly says not covered {rate('correct', oos):.0%}")
+    cut = sum(r["context_truncated"] for r in rows)
+    if cut:
+        print(f"  WARNING: judge context was cut for {cut} question(s); their grounded verdicts are unreliable.")
     out = HERE / "answer_eval_results.json"
     out.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"  Full answers and verdicts saved to {out} - read them, don't just trust the judge.")
