@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-labelled test set for the Qatar Labour Law agent. 'articles' = the Article numbers of Law No. (14) of 2004 that answer the question. 'in_scope': false = the law document does not cover it, so the agent should say so instead of answering. Review every label against the PDF before quoting any results. q25-q44 were drafted by Claude from the Article text (one Article per question, worded the way a worker might ask); review them against the PDF like the rest.",
+  "_note": "Hand-labelled test set for the Qatar Labour Law agent. 'articles' = the Article numbers of Law No. (14) of 2004 that answer the question. 'in_scope': false = the law document does not cover it, so the agent should say so instead of answering. Review every label against the PDF before quoting any results. q25-q44 were drafted by Claude from the Article text (one Article per question, worded the way a worker might ask); review them against the PDF like the rest. o04-o10 were also drafted by Claude: each topic was checked as absent from the law text (Articles 3, 14 and 39 mention domestic workers, a minimum wage for trainees and changing employer, so those were left out or worded around).",
   "topic_questions": [
     {"id": "q01", "question": "How much notice do I have to give before I resign?", "articles": [49]},
     {"id": "q02", "question": "How is my end of service gratuity calculated?", "articles": [54]},
@@ -49,6 +49,13 @@
   "out_of_scope_questions": [
     {"id": "o01", "question": "Is my employer allowed to keep my passport?", "in_scope": false},
     {"id": "o02", "question": "How much housing allowance must my employer give me?", "in_scope": false},
-    {"id": "o03", "question": "What are the rules for working from home?", "in_scope": false}
+    {"id": "o03", "question": "What are the rules for working from home?", "in_scope": false},
+    {"id": "o04", "question": "Do I need an exit permit from my employer to leave Qatar?", "in_scope": false},
+    {"id": "o05", "question": "Does my employer have to give me health insurance?", "in_scope": false},
+    {"id": "o06", "question": "How many days of paternity leave do fathers get when their baby is born?", "in_scope": false},
+    {"id": "o07", "question": "Do I have to pay income tax on my salary in Qatar?", "in_scope": false},
+    {"id": "o08", "question": "Can my employer make me work outdoors at midday in the summer heat?", "in_scope": false},
+    {"id": "o09", "question": "How much is the monthly minimum wage in Qatar?", "in_scope": false},
+    {"id": "o10", "question": "Can my employer sponsor a family residence visa for my wife and children?", "in_scope": false}
   ]
 }
