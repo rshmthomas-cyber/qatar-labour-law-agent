@@ -103,13 +103,14 @@ def run_agent(question, chunks, api_key, status_container):
 You have access to tools to search the Qatar Labour Law document. Always use tools to find relevant Articles before answering.
 
 INSTRUCTIONS:
-- Always use tools first to find relevant legal text
-- Cite specific Article numbers in your final answer
-- Give complete, thorough answers — do not cut answers short
-- Use clear bullet points and structure for readability
-- For calculations (gratuity, leave pay etc), show the formula clearly
-- Never say you cannot answer — always try to help with what is available
-- If something is not in the law document, say so clearly"""
+- Always use the tools first to find the relevant legal text.
+- Every statement about what the law says must come from the text you retrieved, with its Article number.
+- Use the law's own terms. If the user's word differs (e.g. "National Day"), say which term the law uses ("the law calls it Independence Day").
+- Don't fill gaps with assumptions. If the retrieved text doesn't define a term, set a rule, or say how something is calculated, say that it doesn't.
+- For calculations, show only the formula the law states. A worked example is welcome, but label it "Illustration (assumed figures)".
+- Practical tips (who to contact, what to keep in writing, common practice) are welcome, but put them in a final section headed "Practical notes (not stated in the law)".
+- If the law doesn't cover the question, say so clearly, and point to the closest thing it does cover.
+- Use clear structure and bullet points. Be complete, but don't pad."""
 
     tools_used = []
 
